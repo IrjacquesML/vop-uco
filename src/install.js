@@ -79,6 +79,28 @@ async function fillAnswers(lessons) {
   }
 }
 
+/** Déclencheurs qui empêchent de modifier ou d'effacer le journal. */
+const AUDIT_TRIGGERS = {
+  audit_log_no_update: "BEFORE UPDATE ON audit_log FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le journal ne peut pas être modifié'",
+  audit_log_no_delete: "BEFORE DELETE ON audit_log FOR EACH ROW SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le journal ne peut pas être effacé'",
+};
+
+/** Crée seulement les déclencheurs absents : avec le journal binaire actif, MySQL demande SUPER à chaque CREATE TRIGGER. */
+async function addTriggers(conn) {
+  const [rows] = await conn.query('SELECT TRIGGER_NAME AS name FROM information_schema.TRIGGERS WHERE TRIGGER_SCHEMA = DATABASE()');
+  const present = new Set(rows.map((r) => r.name));
+  for (const [name, body] of Object.entries(AUDIT_TRIGGERS)) {
+    if (present.has(name)) continue;
+    try {
+      await conn.query(`CREATE TRIGGER ${mysql.escapeId(name)} ${body}`);
+    } catch (err) {
+      if (err.errno !== 1419) throw err;
+      throw new Error(`MySQL refuse de créer le déclencheur « ${name} » : le journal binaire est actif et l'utilisateur du site n'a pas le privilège SUPER. `
+        + 'Créez les déclencheurs une fois avec un compte administrateur de MySQL (voir le README), puis relancez « npm run setup ».', { cause: err });
+    }
+  }
+}
+
 /** Crée la base et les tables, puis importe les 20 leçons si la table est vide. */
 export async function install() {
   const { database, ...server } = config.db;
@@ -86,6 +108,7 @@ export async function install() {
   await conn.query(`CREATE DATABASE IF NOT EXISTS ${mysql.escapeId(database)} CHARACTER SET utf8mb4 COLLATE utf8mb4_unicode_ci`);
   await conn.query(`USE ${mysql.escapeId(database)}`);
   await conn.query(await fs.readFile(path.join(root, 'schema.sql'), 'utf8'));
+  await addTriggers(conn);
   await conn.end();
 
   await fs.mkdir(imagesDir, { recursive: true });

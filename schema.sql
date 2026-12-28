@@ -258,7 +258,5 @@ CREATE TABLE IF NOT EXISTS audit_head (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4 COLLATE=utf8mb4_unicode_ci;
 INSERT IGNORE INTO audit_head (id) VALUES (1);
 
-CREATE TRIGGER IF NOT EXISTS audit_log_no_update BEFORE UPDATE ON audit_log FOR EACH ROW
-  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le journal ne peut pas être modifié';
-CREATE TRIGGER IF NOT EXISTS audit_log_no_delete BEFORE DELETE ON audit_log FOR EACH ROW
-  SIGNAL SQLSTATE '45000' SET MESSAGE_TEXT = 'Le journal ne peut pas être effacé';
+-- Les déclencheurs qui protègent le journal sont créés par src/install.js, seulement s'ils manquent :
+-- avec le journal binaire de MySQL, les créer demande le privilège SUPER, même avec IF NOT EXISTS.

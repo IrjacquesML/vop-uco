@@ -74,4 +74,5 @@ C:\xampp\mysql\bin\mysqldump.exe -u root --default-character-set=utf8mb4 --resul
 2. Placez l'application derrière un serveur HTTPS (nginx, Apache…), puis réglez `NODE_ENV=production` et `TRUST_PROXY=1`. En production, la connexion ne fonctionne qu'en HTTPS.
 3. Créez le super administrateur avec `npm run create-admin`.
 4. Ne publiez jamais le fichier `.env`.
-5. Une fois les tables installées, retirez à l'utilisateur MySQL du site les droits `DROP`, `ALTER` et `TRIGGER` : le journal n'en sera que mieux protégé.
+5. Si le journal binaire de MySQL est actif (`log_bin=ON`, par défaut avec MySQL 8), l'utilisateur du site ne peut pas créer les deux déclencheurs du journal : `npm run setup` s'arrête et le dit. Créez-les une fois avec un compte administrateur de MySQL (`CREATE DEFINER='utilisateur'@'localhost' TRIGGER …`, voir `AUDIT_TRIGGERS` dans `src/install.js`), puis relancez `npm run setup`.
+6. Une fois les tables installées, retirez à l'utilisateur MySQL du site les droits `DROP`, `ALTER` et `TRIGGER` : le journal n'en sera que mieux protégé.
