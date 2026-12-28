@@ -34,7 +34,7 @@
       <% for (const q of lesson.questions) { %>
       <section class="question" id="q<%= q.position %>">
         <h2 id="t<%= q.id %>"><span><%= q.position %></span><%= q.text %></h2>
-        <% for (const p of q.passages) { %><p class="passage"><b><%= p.ref %></b> <%= p.text %></p><% } %>
+        <% if (q.passages.length) { %><div class="passages"><% for (const p of q.passages) { %><details class="passage"><summary><%= p.ref %></summary><p><%= p.text %></p></details><% } %></div><% } %>
         <% if (locked) { %><%- include('../partials/correction', { q, written: written[q.id], picked: chosen[q.id], mine: true }) %><% } else { %>
         <% if (!q.choices.length) { %><p class="muted">Cette question n’a pas encore de propositions. Passez à la suivante.</p><% } %>
         <% if (missing.includes(q.position)) { %><p class="err">Choisissez une réponse.</p><% } %>

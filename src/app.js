@@ -1,3 +1,5 @@
+import crypto from 'node:crypto';
+import fs from 'node:fs';
 import path from 'node:path';
 import express from 'express';
 import helmet from 'helmet';
@@ -84,6 +86,15 @@ export function createApp() {
   }));
 
   const cache = { maxAge: config.production ? '7d' : 0, fallthrough: true };
+  // Styles et scripts restent 7 jours en cache : leur adresse porte une empreinte qui change avec leur contenu.
+  const versions = new Map();
+  app.locals.asset = (file) => {
+    if (!versions.has(file)) {
+      const body = fs.readFileSync(path.join(root, 'public', file));
+      versions.set(file, crypto.createHash('sha256').update(body).digest('hex').slice(0, 10));
+    }
+    return `${file}?v=${versions.get(file)}`;
+  };
   app.use(express.static(path.join(root, 'public'), cache));
   app.use('/media/images', express.static(imagesDir, cache));
   app.get('/media/vignettes/:file', sendThumbnail);
