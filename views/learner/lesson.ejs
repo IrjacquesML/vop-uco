@@ -1,0 +1,71 @@
+<% const locked = submission.status !== 'en_cours'; %>
+<div style="--accent:<%= lesson.accent %>">
+  <header class="lesson-head">
+    <div class="wrap lesson-head-in">
+      <div>
+        <p class="lesson-num">Leçon <%= lesson.number %> <em class="tag <%= submission.status %>" <% if (!submission.id) { %>hidden<% } %>><%= STATUS[submission.status] %></em></p>
+        <h1><%= lesson.title %></h1>
+        <% if (lesson.pdf && settings.pdf_download) { %><a class="btn light small" href="/lecons/<%= lesson.slug %>/pdf">Télécharger le dépliant (PDF)</a><% } %>
+      </div>
+      <img src="<%= img(lesson) %>" alt="" width="1134" height="990">
+    </div>
+  </header>
+  <div class="wrap study">
+    <% if (!lesson.published) { %><p class="notice">Cette leçon est masquée : seuls les administrateurs la voient.</p><% } %>
+    <% if (error) { %><p class="notice bad" role="alert"><%= error %></p><% } %>
+    <% if (submission.feedback) { %>
+    <section class="feedback"><h2>Un mot de votre moniteur</h2><p class="pre"><%= submission.feedback %></p>
+      <% if (!locked) { %><p>Reprenez vos réponses, puis envoyez à nouveau la leçon.</p><% } %></section>
+    <% } %>
+    <% if (correction?.graded) { %>
+    <section class="score">
+      <p class="score-n"><b><%= showMark(correction.mark) %></b> sur 10</p>
+      <div><h2>Votre note</h2>
+        <p><%= correction.right %> bonne<%= correction.right > 1 ? 's' : '' %> réponse<%= correction.right > 1 ? 's' : '' %> sur <%= correction.graded %>. Leçon envoyée le <%= date(submission.submitted_at) %>.</p>
+        <p><%= correction.right === correction.graded ? 'Toutes vos réponses sont bonnes.' : 'Relisez le verset des questions que vous avez manquées.' %></p></div>
+    </section>
+    <% } else if (locked) { %><p class="notice">Vous aviez répondu par écrit, avant le passage au choix multiple. Cette leçon n’a pas de note, mais vous pouvez comparer avec les bonnes réponses.</p><% } %>
+    <% if (locked && following && !following.status && !following.blocker) { %><p class="actions"><a class="btn" href="/lecons/<%= following.slug %>">Passer à la leçon <%= following.number %></a></p><% } %>
+    <% if (lesson.key_verse) { %>
+    <blockquote class="verse"><p><%= lesson.key_verse %></p><cite><%= lesson.key_verse_ref %></cite></blockquote>
+    <% } %>
+    <form method="post" action="/lecons/<%= lesson.slug %>/reponses" id="study" <% if (locked) { %>data-locked<% } %>>
+      <input type="hidden" name="_csrf" value="<%= csrf %>">
+      <% for (const q of lesson.questions) { %>
+      <section class="question" id="q<%= q.position %>">
+        <h2 id="t<%= q.id %>"><span><%= q.position %></span><%= q.text %></h2>
+        <% for (const p of q.passages) { %><p class="passage"><b><%= p.ref %></b> <%= p.text %></p><% } %>
+        <% if (locked) { %><%- include('../partials/correction', { q, written: written[q.id], picked: chosen[q.id], mine: true }) %><% } else { %>
+        <% if (!q.choices.length) { %><p class="muted">Cette question n’a pas encore de propositions. Passez à la suivante.</p><% } %>
+        <% if (missing.includes(q.position)) { %><p class="err">Choisissez une réponse.</p><% } %>
+        <ul class="choices" role="radiogroup" aria-labelledby="t<%= q.id %>">
+          <% for (const c of q.choices) { %>
+          <li role="none"><label><input type="radio" name="answer_<%= q.id %>" value="<%= c.id %>" required <%= chosen[q.id] === c.id ? 'checked' : '' %>><span><%= c.text %></span></label></li>
+          <% } %>
+        </ul>
+        <% } %>
+      </section>
+      <% } %>
+      <% if (!locked || submission.notes) { %><section class="question notes">
+        <h2>Mes notes</h2>
+        <label for="notes">Écrivez ici ce que vous voulez retenir, ou une question à nous poser</label>
+        <textarea id="notes" name="notes" rows="5" maxlength="5000" <%= locked ? 'readonly' : '' %>><%= submission.notes %></textarea>
+      </section><% } %>
+      <% if (!locked) { %>
+      <div class="read-check <%= unread ? 'bad' : '' %>">
+        <label class="check"><input type="checkbox" name="read" value="1" required <%= read ? 'checked' : '' %> <% if (unread) { %>aria-invalid="true"<% } %>><span>J’ai lu la leçon et les versets.</span></label>
+        <p><% if (following?.blocker) { %><% if (!following.closed) { %>La leçon suivante s’ouvrira après l’envoi. <% } } %>La leçon est notée sur 10. Une fois envoyée, vous ne pourrez plus changer vos réponses.</p>
+      </div>
+      <div class="savebar">
+        <p id="state" role="status">Réponses : <span id="count"><%= Object.values(chosen).filter(Boolean).length %></span> sur <%= lesson.questions.filter((q) => q.choices.length).length %><span id="saved"></span></p>
+        <button class="btn ghost" name="action" value="save" formnovalidate>Enregistrer</button>
+        <button class="btn" name="action" value="submit">Envoyer la leçon</button>
+      </div>
+      <% } %>
+    </form>
+    <nav class="pager" aria-label="Autres leçons">
+      <% if (previous) { %><a href="/lecons/<%= previous.slug %>"><small>Leçon <%= previous.number %></small><%= previous.title %></a><% } else { %><span></span><% } %>
+      <% if (following?.blocker) { %><span class="next"><small><%- include('../partials/lock') %>Leçon <%= following.number %>, verrouillée</small><%= following.title %></span><% } else if (following) { %><a class="next" href="/lecons/<%= following.slug %>"><small>Leçon <%= following.number %></small><%= following.title %></a><% } %>
+    </nav>
+  </div>
+</div>

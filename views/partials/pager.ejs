@@ -1,0 +1,4 @@
+<%# paged, query (objet) %>
+<% if (paged.pages > 1) { const to = (p) => '?' + new URLSearchParams({ ...query, page: p }); %>
+<nav class="pages" aria-label="Pages"><% if (paged.page > 1) { %><a href="<%= to(paged.page - 1) %>">Précédente</a><% } %><span>Page <%= paged.page %> sur <%= paged.pages %></span><% if (paged.page < paged.pages) { %><a href="<%= to(paged.page + 1) %>">Suivante</a><% } %></nav>
+<% } %>

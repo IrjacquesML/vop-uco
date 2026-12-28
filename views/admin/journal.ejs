@@ -1,0 +1,22 @@
+<div class="row"><h1>Journal</h1><a class="btn ghost" href="/admin/journal?verifier=1">Vérifier l’intégrité</a></div>
+<p class="muted">Chaque action importante est notée ici. Une trace ne peut être ni modifiée ni effacée depuis le site.</p>
+<% if (check) { %><p class="notice <%= check.broken === null ? 'good' : 'bad' %>" role="status"><%= check.broken === null ? 'Le journal est intact.' : `Le journal a été altéré à partir de la trace n° ${check.broken}.` %></p><% } %>
+<form class="filters" method="get" role="search">
+  <div class="field"><label for="action">Action</label><select id="action" name="action"><option value="">Toutes</option><% for (const a of actions) { %><option <%= filter.action === a ? 'selected' : '' %>><%= a %></option><% } %></select></div>
+  <div class="field"><label for="auteur">Auteur</label><input id="auteur" type="search" name="auteur" value="<%= filter.auteur %>"></div>
+  <div class="field"><label for="cible">Cible</label><input id="cible" type="search" name="cible" value="<%= filter.cible %>" placeholder="user 12"></div>
+  <div class="field"><label for="du">Du</label><input id="du" type="date" name="du" value="<%= filter.du %>"></div>
+  <div class="field"><label for="au">Au</label><input id="au" type="date" name="au" value="<%= filter.au %>"></div>
+  <button class="btn ghost">Filtrer</button>
+</form>
+<% if (!traces.length) { %><p class="empty">Aucune trace ne correspond à ces critères.</p><% } else { %>
+<div class="table"><table>
+  <thead><tr><th>Date</th><th>Auteur</th><th>Action</th><th>Cible</th><th>Adresse IP</th><th>Détail</th></tr></thead>
+  <tbody><% for (const t of traces) { %><tr>
+    <td class="head-cell"><%= dateTime(t.timestamp) %></td>
+    <td data-label="Auteur"><span><%= t.first_name ? `${t.first_name} ${t.last_name}` : t.actor_id ? `Compte ${t.actor_id}, supprimé` : 'Ligne de commande' %><br><small class="muted"><%= t.role %></small></span></td>
+    <td data-label="Action"><%= t.action %></td><td data-label="Cible"><%= t.target_type %> <%= t.target_id %></td><td data-label="IP"><%= t.ip || '—' %></td>
+    <td data-label="Détail"><% if (t.before_diff || t.after_diff) { %><details><summary>Voir</summary><% for (const [label, v] of [['Avant', t.before_diff], ['Après', t.after_diff]]) if (v) { %><b><%= label %></b><pre><%= JSON.stringify(JSON.parse(v), null, 2) %></pre><% } %></details><% } else { %>—<% } %></td>
+  </tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query }) %>
+<% } %>

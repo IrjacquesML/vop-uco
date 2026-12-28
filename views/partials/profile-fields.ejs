@@ -1,0 +1,37 @@
+<% const f = (name, label, o = {}) => include('field', { name, label, values, errors, type: 'text', hint: '', autocomplete: '', required: true, wide: false, maxlength: 80, ...o }); %>
+<fieldset>
+  <legend>Votre identité</legend>
+  <div class="grid">
+    <%- f('last_name', 'Nom', { autocomplete: 'family-name' }) %>
+    <%- f('first_name', 'Prénom', { autocomplete: 'given-name' }) %>
+    <%- f('phone', 'Téléphone', { type: 'tel', autocomplete: 'tel', maxlength: 30 }) %>
+    <% if (locals.withEmail) { %><%- f('email', 'Adresse e-mail', { type: 'email', autocomplete: 'email', maxlength: 190 }) %><% } %>
+  </div>
+</fieldset>
+<fieldset>
+  <legend>Votre confession religieuse</legend>
+  <div class="grid">
+    <div class="field <%= errors.confession ? 'bad' : '' %>">
+      <label for="f-confession">Confession</label>
+      <select id="f-confession" name="confession" required <% if (errors.confession) { %>aria-invalid="true" aria-describedby="d-confession"<% } %>>
+        <option value="">Choisir…</option>
+        <% for (const c of CONFESSIONS) { %><option <%= values.confession === c ? 'selected' : '' %>><%= c %></option><% } %>
+      </select>
+      <% if (errors.confession) { %><p class="err" id="d-confession"><%= errors.confession %></p><% } %>
+    </div>
+    <div id="other-confession"><%- f('confession_other', 'Si « Autre », précisez', { required: false, maxlength: 120 }) %></div>
+  </div>
+</fieldset>
+<fieldset>
+  <legend>Votre adresse complète</legend>
+  <div class="grid">
+    <%- f('country', 'Pays', { autocomplete: 'country-name' }) %>
+    <%- f('province', 'Province', { autocomplete: 'address-level1' }) %>
+    <%- f('city', 'Ville ou territoire', { autocomplete: 'address-level2' }) %>
+    <%- f('commune', 'Commune ou secteur', { autocomplete: 'address-level3' }) %>
+    <%- f('quarter', 'Quartier ou village') %>
+    <%- f('street', 'Avenue ou rue', { maxlength: 120 }) %>
+    <%- f('house_number', 'Numéro', { hint: 'Écrivez « S/N » si votre parcelle n’en a pas.', maxlength: 20 }) %>
+    <%- f('landmark', 'Point de repère', { required: false, hint: 'Exemple : en face du marché.', maxlength: 160 }) %>
+  </div>
+</fieldset>

@@ -1,0 +1,11 @@
+<div class="row"><h1>Rôles</h1><% if (!full) { %><a class="btn" href="/admin/roles/nouveau">Ajouter un rôle</a><% } %></div>
+<p class="muted">Le super administrateur a tous les droits, sans passer par un rôle.</p>
+<% if (!roles.length) { %><p class="empty">Aucun rôle. Ajoutez le premier.</p><% } else { %>
+<div class="table"><table class="matrix">
+  <thead><tr><th scope="col">Permission</th><% for (const r of roles) { %><th scope="col"><a href="/admin/roles/<%= r.id %>"><%= r.name %></a><small><%= r.people %> personne<%= r.people > 1 ? 's' : '' %></small></th><% } %></tr></thead>
+  <% for (const [group, list] of Object.entries(PERMISSIONS)) { %><tbody>
+    <tr><th scope="rowgroup" colspan="<%= roles.length + 1 %>"><%= group %></th></tr>
+    <% for (const [key, label] of Object.entries(list)) { %><tr><td class="what"><%= label %></td><% for (const r of roles) { const on = granted.has(`${r.id} ${key}`); %><td data-label="<%= r.name %>" class="<%= on ? 'yes' : 'no' %>"><%= on ? 'Oui' : 'Non' %></td><% } %></tr><% } %>
+  </tbody><% } %>
+</table></div>
+<% } %>

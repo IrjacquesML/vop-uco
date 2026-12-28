@@ -1,0 +1,1 @@
+<%# Note d'une leçon envoyée. work : { status, mark } %><% if (work.status && work.status !== 'en_cours') { %><b class="mark"><%= work.mark === null ? 'Sans note' : `${showMark(work.mark)}/10` %></b><% } %>

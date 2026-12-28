@@ -1,0 +1,7 @@
+<h1>Coordonnées de l’église</h1>
+<p class="muted">Elles s’affichent au bas de chaque page. Laissez vide ce que vous ne souhaitez pas montrer.</p>
+<form method="post" class="form panel">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="grid"><% for (const [name, label] of Object.entries(CONTACT_FIELDS)) { %><%- include('../partials/field', { name, label, values: contact, errors: {}, required: false, type: name === 'contact_email' ? 'email' : 'text', maxlength: 500 }) %><% } %></div>
+  <p class="actions"><button class="btn">Enregistrer les coordonnées</button></p>
+</form>

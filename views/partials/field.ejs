@@ -1,0 +1,10 @@
+<%# name, label, values, errors ; options : type, hint, autocomplete, required, maxlength, wide %>
+<% const err = errors[name], type = locals.type || 'text'; %>
+<div class="field <%= locals.wide ? 'wide' : '' %> <%= err ? 'bad' : '' %>">
+  <label for="f-<%= name %>"><%= label %><% if (locals.required === false) { %> <small>(facultatif)</small><% } %></label>
+  <input id="f-<%= name %>" name="<%= name %>" type="<%= type %>" <% if (type !== 'password') { %>value="<%= values[name] || '' %>"<% } %>
+    <% if (locals.required !== false) { %>required<% } %> <% if (locals.autocomplete) { %>autocomplete="<%= autocomplete %>"<% } %>
+    <% if (type === 'password' && autocomplete === 'new-password') { %>minlength="<%= locals.settings?.password_min ?? 8 %>"<% } %> maxlength="<%= locals.maxlength || 200 %>"
+    <% if (err || locals.hint) { %>aria-describedby="d-<%= name %>"<% } %> <% if (err) { %>aria-invalid="true"<% } %>>
+  <% if (err || locals.hint) { %><p class="<%= err ? 'err' : 'hint' %>" id="d-<%= name %>"><%= err || hint %></p><% } %>
+</div>

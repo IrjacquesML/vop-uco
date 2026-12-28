@@ -1,0 +1,19 @@
+<h1>Menus</h1>
+<p class="muted">Les liens du compte (connexion, parcours, profil, administration) sont ajoutés par le site.</p>
+<datalist id="adresses"><option value="/">Accueil</option><option value="/lecons">Les leçons</option><% for (const t of targets) if (t.slug !== 'accueil') { %><option value="/<%= t.slug %>"><%= t.title %></option><% } %></datalist>
+<% const row = (i, menu) => { const id = i ? i.id : `new-${menu}`; %>
+<form method="post" action="/admin/menus<%= i ? `/${i.id}` : '' %>" class="m-edit">
+  <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="menu" value="<%= menu %>">
+  <div class="field"><label for="l-<%= id %>">Nom</label><input id="l-<%= id %>" name="label" required maxlength="60" value="<%= i ? i.label : '' %>"></div>
+  <div class="field"><label for="u-<%= id %>">Adresse</label><input id="u-<%= id %>" name="url" required maxlength="300" list="adresses" value="<%= i ? i.url : '' %>" placeholder="/ma-page"></div>
+  <div class="field"><label for="a-<%= id %>">Visible par</label><select id="a-<%= id %>" name="audience"><% for (const [k, label] of Object.entries(AUDIENCES)) { %><option value="<%= k %>" <%= i && i.audience === k ? 'selected' : '' %>><%= label %></option><% } %></select></div>
+  <label class="check"><input type="checkbox" name="visible" value="1" <%= !i || i.visible ? 'checked' : '' %>><span>Afficher</span></label>
+  <div class="acts"><% if (i) { %><button class="link" name="action" value="save">Enregistrer</button><button class="link" name="action" value="up" formnovalidate>Monter</button><button class="link" name="action" value="down" formnovalidate>Descendre</button><button class="link red" name="action" value="delete" formnovalidate>Supprimer</button><% } else { %><button class="btn ghost">Ajouter ce lien</button><% } %></div>
+</form>
+<% }; %>
+<% for (const [menu, label] of Object.entries(MENUS)) { const list = items.filter((i) => i.menu === menu); %>
+<section class="panel"><h2><%= label %></h2>
+  <% for (const i of list) row(i, menu); %>
+  <% if (list.length < MAX_ITEMS) { %><h3>Nouveau lien</h3><% row(null, menu); } %>
+</section>
+<% } %>

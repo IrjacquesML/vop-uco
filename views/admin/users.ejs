@@ -1,0 +1,24 @@
+<div class="row"><h1>Utilisateurs</h1><% if (can(user, 'users.export')) { %><a class="btn ghost" href="/admin/utilisateurs.csv?<%= new URLSearchParams(filter.query) %>">Exporter pour Excel (CSV)</a><% } %></div>
+<form class="filters" method="get" role="search">
+  <div class="field"><label for="q">Nom, contact ou lieu</label><input id="q" type="search" name="q" value="<%= filter.q %>"></div>
+  <% const select = (name, label, options, all) => { %><div class="field"><label for="s-<%= name %>"><%= label %></label><select id="s-<%= name %>" name="<%= name %>"><option value=""><%= all %></option><% for (const [k, v] of options) { %><option value="<%= k %>" <%= filter[name] === k ? 'selected' : '' %>><%= v %></option><% } %></select></div><% }; %>
+  <% select('confession', 'Confession', CONFESSIONS.map((c) => [c, c]), 'Toutes') %>
+  <% select('etat', 'État', [['actif', 'Actif'], ['suspendu', 'Suspendu'], ['banni', 'Banni']], 'Tous') %>
+  <% if (user.role === 'super') select('role', 'Niveau', [['user', 'Élève'], ['admin', 'Administrateur'], ['super', 'Super administrateur']], 'Tous') %>
+  <div class="field"><label for="du">Inscrit depuis le</label><input id="du" type="date" name="du" value="<%= filter.du %>"></div>
+  <div class="field"><label for="au">Jusqu’au</label><input id="au" type="date" name="au" value="<%= filter.au %>"></div>
+  <% select('tri', 'Trier par', [['nom', 'Nom'], ['connexion', 'Dernière connexion']], 'Inscription') %>
+  <button class="btn ghost">Filtrer</button>
+</form>
+<% if (!users.length) { %><p class="empty">Aucun compte ne correspond à ces critères.</p><% } else { %>
+<p class="muted"><%= paged.total %> compte<%= paged.total > 1 ? 's' : '' %></p>
+<div class="table"><table>
+  <thead><tr><th>Nom</th><th>Contact</th><th>Confession</th><th>Adresse</th><th>Inscription</th><th>État</th></tr></thead>
+  <tbody><% for (const u of users) { %><tr>
+    <td class="head-cell"><a href="/admin/utilisateurs/<%= u.id %>"><%= u.first_name %> <%= u.last_name %></a></td>
+    <td data-label="Contact"><span><%= u.email %><br><%= u.phone %></span></td><td data-label="Confession"><%= u.confession || '—' %></td>
+    <td data-label="Adresse"><%= [u.commune, u.city].filter(Boolean).join(', ') || '—' %></td><td data-label="Inscription"><%= date(u.created_at) %></td>
+    <td data-label="État"><%- include('../partials/state', { person: u }) %></td>
+  </tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: filter.query }) %>
+<% } %>

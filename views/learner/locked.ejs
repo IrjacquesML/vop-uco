@@ -1,0 +1,17 @@
+<div class="locked-page" style="--accent:<%= lesson.accent %>">
+  <div class="wrap intro">
+    <div class="intro-text">
+      <p class="lesson-num">Leçon <%= lesson.number %></p>
+      <h1><%= lesson.title %></h1>
+      <div class="gate">
+        <h2 class="gate-lock"><%- include('../partials/lock') %>Cette leçon est verrouillée</h2>
+        <p><% if (lesson.closed) { %>Elle est fermée pour le moment. Vous pouvez continuer avec les autres leçons.<% } else { %>Finissez d’abord la leçon <%= lesson.previous %>. Celle-ci s’ouvrira ensuite.<% if (blocker.number !== lesson.previous) { %> Vous en êtes à la leçon <%= blocker.number %>.<% } } %></p>
+        <p class="actions">
+          <% if (!lesson.closed) { %><a class="btn" href="/lecons/<%= blocker.slug %>">Aller à la leçon <%= blocker.number %></a><% } %>
+          <a class="btn ghost" href="/mon-parcours">Voir mon parcours</a>
+        </p>
+      </div>
+    </div>
+    <img class="dim" src="<%= img(lesson) %>" alt="" width="1134" height="990">
+  </div>
+</div>

@@ -1,0 +1,12 @@
+<div class="wrap page slim">
+  <h1>Connexion</h1>
+  <% if (error) { %><p class="notice bad" role="alert"><%= error %></p><% } %>
+  <form method="post" action="/connexion" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= next %>">
+    <%- include('../partials/field', { name: 'email', label: 'Adresse e-mail', type: 'email', autocomplete: 'username', values: { email }, errors: {} }) %>
+    <%- include('../partials/field', { name: 'password', label: 'Mot de passe', type: 'password', autocomplete: 'current-password', values: {}, errors: {} }) %>
+    <p class="actions"><button class="btn">Se connecter</button></p>
+  </form>
+  <% if (settings.registrations_open) { %><p>Pas encore de compte ? <a href="/inscription<%= next ? '?suite=' + encodeURIComponent(next) : '' %>">Créez-le ici</a>.</p><% } %>
+  <p class="muted">Mot de passe oublié ? Demandez-en un nouveau à l’église.</p>
+</div>

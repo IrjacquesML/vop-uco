@@ -1,0 +1,3402 @@
+{
+ "1": [
+  {
+   "answer": "Il suffit de lever les yeux. David regardait le ciel et y voyait déjà la gloire de Dieu.",
+   "choices": [
+    {
+     "text": "Dans les traditions des ancêtres",
+     "correct": false
+    },
+    {
+     "text": "Dans la création, les cieux et la terre",
+     "correct": true
+    },
+    {
+     "text": "Dans les songes et les visions seulement",
+     "correct": false
+    },
+    {
+     "text": "Dans les richesses des nations",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu parle ici de lui-même. Il est vivant, il règne pour toujours et il n’y en a pas d’autre.",
+   "choices": [
+    {
+     "text": "Il est le seul Dieu, vivant et éternel",
+     "correct": true
+    },
+    {
+     "text": "Il est une force sans volonté ni parole",
+     "correct": false
+    },
+    {
+     "text": "Il est le Dieu d’Israël, mais pas des autres peuples",
+     "correct": false
+    },
+    {
+     "text": "Il est le plus grand parmi plusieurs dieux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jérémie regarde le ciel et la terre et comprend que rien n’est trop difficile pour Dieu.",
+   "choices": [
+    {
+     "text": "En élevant de grands empires",
+     "correct": false
+    },
+    {
+     "text": "En créant les cieux et la terre",
+     "correct": true
+    },
+    {
+     "text": "En se montrant à tous les hommes face à face",
+     "correct": false
+    },
+    {
+     "text": "En donnant des richesses à son peuple",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Une idole sort des mains d’un homme. Notre Dieu a fait les cieux.",
+   "choices": [
+    {
+     "text": "Il a fait les cieux, alors que les autres sont des idoles",
+     "correct": true
+    },
+    {
+     "text": "Il est plus ancien que les autres dieux",
+     "correct": false
+    },
+    {
+     "text": "Il règne au ciel, et les autres dieux sur la terre",
+     "correct": false
+    },
+    {
+     "text": "Il est adoré par un plus grand nombre de peuples",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Ce psaume répète aussi que sa miséricorde dure à toujours. On le chantait ensemble au temple.",
+   "choices": [
+    {
+     "text": "Le Dieu des montagnes et des vallées",
+     "correct": false
+    },
+    {
+     "text": "Le Dieu des cieux et le Seigneur des seigneurs",
+     "correct": true
+    },
+    {
+     "text": "Le Dieu des morts et des ancêtres",
+     "correct": false
+    },
+    {
+     "text": "Le Dieu inconnu des nations",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Nous vieillissons et nos jours passent vite. Dieu ne change pas et ne se fatigue jamais.",
+   "choices": [
+    {
+     "text": "Il vieillit comme ses œuvres",
+     "correct": false
+    },
+    {
+     "text": "Il a commencé à exister à la création",
+     "correct": false
+    },
+    {
+     "text": "Il vivra aussi longtemps que la terre",
+     "correct": false
+    },
+    {
+     "text": "Il est éternel, sans commencement ni fin",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Jérémie l’annonçait déjà aux nations. Un dieu qui n’a rien créé ne peut pas durer.",
+   "choices": [
+    {
+     "text": "Ils régneront sur les nations païennes",
+     "correct": false
+    },
+    {
+     "text": "Ils se réconcilieront avec l’Éternel",
+     "correct": false
+    },
+    {
+     "text": "Ils disparaîtront de la terre et de dessous les cieux",
+     "correct": true
+    },
+    {
+     "text": "Ils deviendront des anges",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "2": [
+  {
+   "answer": "Sur le chemin d’Emmaüs, Jésus a ouvert les Écritures à deux disciples découragés. Il leur a montré tout ce qui parlait de lui.",
+   "choices": [
+    {
+     "text": "Les traditions des anciens",
+     "correct": false
+    },
+    {
+     "text": "Les paroles des sages",
+     "correct": false
+    },
+    {
+     "text": "Les Écritures",
+     "correct": true
+    },
+    {
+     "text": "Les fables des Juifs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Des hommes ont tenu la plume, et Dieu leur a donné le message. Paul le dit de toute l’Écriture.",
+   "choices": [
+    {
+     "text": "Par la sagesse des philosophes",
+     "correct": false
+    },
+    {
+     "text": "Par les décisions d’un concile",
+     "correct": false
+    },
+    {
+     "text": "Par la tradition des familles",
+     "correct": false
+    },
+    {
+     "text": "Par inspiration de Dieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Pierre insiste sur ce point. Aucun prophète n’a parlé de sa propre initiative.",
+   "choices": [
+    {
+     "text": "Par l’enseignement des rois",
+     "correct": false
+    },
+    {
+     "text": "Par l’étude des astres",
+     "correct": false
+    },
+    {
+     "text": "Par leur propre volonté",
+     "correct": false
+    },
+    {
+     "text": "Par le Saint-Esprit, qui les poussait à parler",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Timothée lisait les saintes lettres depuis son enfance. Elles l’ont conduit à Jésus, et elles peuvent faire de même pour nous.",
+   "choices": [
+    {
+     "text": "Elle remplace la foi en Jésus-Christ",
+     "correct": false
+    },
+    {
+     "text": "Elle rend sage à salut par la foi en Jésus-Christ",
+     "correct": true
+    },
+    {
+     "text": "Elle permet de prédire son avenir personnel",
+     "correct": false
+    },
+    {
+     "text": "Elle garantit la richesse et la santé",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "On ne lit pas la Bible comme un autre livre. En la lisant, on s’aperçoit que c’est elle qui nous examine.",
+   "choices": [
+    {
+     "text": "Elle n’agit que sur les personnes instruites",
+     "correct": false
+    },
+    {
+     "text": "Elle pénètre en nous et juge les pensées du cœur",
+     "correct": true
+    },
+    {
+     "text": "Elle endort la conscience et rassure",
+     "correct": false
+    },
+    {
+     "text": "Elle agit seulement sur notre conduite extérieure",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Une lampe éclaire juste assez pour faire le pas suivant. La Parole nous guide ainsi, jour après jour.",
+   "choices": [
+    {
+     "text": "À une haute montagne",
+     "correct": false
+    },
+    {
+     "text": "À un vent violent",
+     "correct": false
+    },
+    {
+     "text": "À une lampe et à une lumière",
+     "correct": true
+    },
+    {
+     "text": "À un trésor caché dans un champ",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus avait faim quand il a dit cela au tentateur. Même à ce moment, il s’appuyait sur la parole de son Père.",
+   "choices": [
+    {
+     "text": "De toute parole qui sort de la bouche de Dieu",
+     "correct": true
+    },
+    {
+     "text": "De signes et de miracles chaque jour",
+     "correct": false
+    },
+    {
+     "text": "De pain et de biens matériels seulement",
+     "correct": false
+    },
+    {
+     "text": "De l’approbation des hommes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Les livres et les royaumes passent. Ce que Dieu a dit reste vrai aujourd’hui.",
+   "choices": [
+    {
+     "text": "Éternellement",
+     "correct": true
+    },
+    {
+     "text": "Jusqu’à la venue des apôtres",
+     "correct": false
+    },
+    {
+     "text": "Tant que les hommes y croiront",
+     "correct": false
+    },
+    {
+     "text": "Jusqu’à la fin du monde",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "3": [
+  {
+   "answer": "La Bible s’ouvre sur cette phrase. Avant toute chose, il y avait Dieu.",
+   "choices": [
+    {
+     "text": "Ils sont apparus par hasard",
+     "correct": false
+    },
+    {
+     "text": "Ils ont toujours existé",
+     "correct": false
+    },
+    {
+     "text": "Dieu les créa au commencement",
+     "correct": true
+    },
+    {
+     "text": "Les anges les ont formés",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu a parlé et tout est venu à l’existence. Il n’a eu besoin d’aucun matériau.",
+   "choices": [
+    {
+     "text": "Par la parole de l’Éternel",
+     "correct": true
+    },
+    {
+     "text": "Par un combat entre les dieux",
+     "correct": false
+    },
+    {
+     "text": "Par une longue évolution",
+     "correct": false
+    },
+    {
+     "text": "Par le travail des anges",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le septième jour, il s’est reposé. Notre semaine de sept jours vient de là.",
+   "choices": [
+    {
+     "text": "En sept mille ans",
+     "correct": false
+    },
+    {
+     "text": "En un seul jour",
+     "correct": false
+    },
+    {
+     "text": "En quarante jours",
+     "correct": false
+    },
+    {
+     "text": "En six jours",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Dieu a séparé la lumière des ténèbres. Le premier jour de l’histoire venait de commencer.",
+   "choices": [
+    {
+     "text": "La lumière",
+     "correct": true
+    },
+    {
+     "text": "Les poissons et les oiseaux",
+     "correct": false
+    },
+    {
+     "text": "Le soleil et la lune",
+     "correct": false
+    },
+    {
+     "text": "La terre et les plantes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu a mis de l’espace entre les eaux d’en bas et celles d’en haut. Il a appelé cette étendue le ciel.",
+   "choices": [
+    {
+     "text": "L’étendue, appelée ciel",
+     "correct": true
+    },
+    {
+     "text": "Les arbres fruitiers",
+     "correct": false
+    },
+    {
+     "text": "Les animaux des champs",
+     "correct": false
+    },
+    {
+     "text": "La lumière, appelée jour",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Ce jour-là, le sol est apparu et s’est couvert d’herbe et d’arbres fruitiers. La nourriture était prête avant l’arrivée de l’homme.",
+   "choices": [
+    {
+     "text": "Le soleil, la lune et les étoiles",
+     "correct": false
+    },
+    {
+     "text": "L’homme et la femme",
+     "correct": false
+    },
+    {
+     "text": "La terre ferme, les mers et la végétation",
+     "correct": true
+    },
+    {
+     "text": "Les oiseaux et les poissons",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le soleil et la lune nous servent encore à compter les jours, les mois et les années.",
+   "choices": [
+    {
+     "text": "Les eaux et l’étendue du ciel",
+     "correct": false
+    },
+    {
+     "text": "Le bétail et les reptiles",
+     "correct": false
+    },
+    {
+     "text": "Les luminaires : le soleil, la lune et les étoiles",
+     "correct": true
+    },
+    {
+     "text": "L’herbe et les arbres fruitiers",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "La mer et le ciel se sont remplis le cinquième jour. Le lendemain, Dieu a fait les animaux de la terre, puis l’homme et la femme à son image.",
+   "choices": [
+    {
+     "text": "Les animaux des eaux et les oiseaux, puis les animaux terrestres et l’homme",
+     "correct": true
+    },
+    {
+     "text": "La lumière et les ténèbres, puis l’étendue du ciel",
+     "correct": false
+    },
+    {
+     "text": "L’homme et la femme, puis les étoiles et les mers",
+     "correct": false
+    },
+    {
+     "text": "Les plantes et les arbres, puis le soleil et la lune",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "4": [
+  {
+   "answer": "Nous mangeons tous les jours pour garder nos forces. La vie avec Dieu a besoin, elle aussi, d’être nourrie chaque jour.",
+   "choices": [
+    {
+     "text": "De la sagesse de ses ancêtres",
+     "correct": false
+    },
+    {
+     "text": "De pain seulement",
+     "correct": false
+    },
+    {
+     "text": "De ses bonnes œuvres",
+     "correct": false
+    },
+    {
+     "text": "De toute parole qui sort de la bouche de Dieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Jésus parlait à des gens religieux qui connaissaient mal leur propre Bible. Cela peut nous arriver aussi.",
+   "choices": [
+    {
+     "text": "Ils ne comprennent ni les Écritures ni la puissance de Dieu",
+     "correct": true
+    },
+    {
+     "text": "Ils n’ont pas assez de biens pour vivre",
+     "correct": false
+    },
+    {
+     "text": "Ils n’ont pas fait assez d’études",
+     "correct": false
+    },
+    {
+     "text": "Ils lisent trop souvent la Bible",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le psalmiste gardait la Parole dans son cœur. Un verset appris par cœur revient souvent au moment de la tentation.",
+   "choices": [
+    {
+     "text": "En vivant loin de tous les hommes",
+     "correct": false
+    },
+    {
+     "text": "En offrant beaucoup de sacrifices",
+     "correct": false
+    },
+    {
+     "text": "En comptant sur sa propre force",
+     "correct": false
+    },
+    {
+     "text": "En se dirigeant d’après la parole de Dieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Un bébé réclame son lait plusieurs fois par jour. Pierre voudrait nous voir désirer la Parole avec la même faim.",
+   "choices": [
+    {
+     "text": "D’une position élevée dans l’Église",
+     "correct": false
+    },
+    {
+     "text": "Du lait spirituel et pur de la Parole",
+     "correct": true
+    },
+    {
+     "text": "De nouvelles philosophies",
+     "correct": false
+    },
+    {
+     "text": "De miracles visibles",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Paul savait que Timothée entendrait toutes sortes d’enseignements. Il lui demande de rester attaché à ce qu’il a appris dans les Écritures.",
+   "choices": [
+    {
+     "text": "De chercher un enseignement plus moderne",
+     "correct": false
+    },
+    {
+     "text": "De demeurer dans les choses apprises des saintes lettres",
+     "correct": true
+    },
+    {
+     "text": "D’abandonner les Écritures de son enfance",
+     "correct": false
+    },
+    {
+     "text": "De suivre les coutumes de sa ville",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Les Béréens écoutaient Paul avec plaisir, puis ils ouvraient leur Bible pour vérifier. Faites pareil avec ce cours.",
+   "choices": [
+    {
+     "text": "Ils croyaient tout sans rien vérifier",
+     "correct": false
+    },
+    {
+     "text": "Ils examinaient chaque jour les Écritures",
+     "correct": true
+    },
+    {
+     "text": "Ils lisaient les Écritures une fois par an",
+     "correct": false
+    },
+    {
+     "text": "Ils refusaient d’écouter les apôtres",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Job avait tout perdu, et il tenait encore à la parole de Dieu plus qu’à ses propres idées.",
+   "choices": [
+    {
+     "text": "Il l’écoutait seulement dans l’épreuve",
+     "correct": false
+    },
+    {
+     "text": "Il lui préférait les conseils de ses amis",
+     "correct": false
+    },
+    {
+     "text": "Il soumettait sa volonté aux paroles de Dieu",
+     "correct": true
+    },
+    {
+     "text": "Il la trouvait trop difficile à suivre",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jacques parle d’un homme qui se regarde dans un miroir et oublie aussitôt son visage. Lire sans obéir, c’est un peu cela.",
+   "choices": [
+    {
+     "text": "Le jeûne chaque jour",
+     "correct": false
+    },
+    {
+     "text": "L’approbation des savants",
+     "correct": false
+    },
+    {
+     "text": "La connaissance des langues anciennes",
+     "correct": false
+    },
+    {
+     "text": "La mise en pratique de la Parole",
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "5": [
+  {
+   "answer": "Dieu préparait une maison. Il pensait déjà à ceux qui allaient y vivre.",
+   "choices": [
+    {
+     "text": "Pour qu’elle soit habitée",
+     "correct": true
+    },
+    {
+     "text": "Pour qu’elle reste déserte",
+     "correct": false
+    },
+    {
+     "text": "Pour qu’elle soit détruite aussitôt",
+     "correct": false
+    },
+    {
+     "text": "Pour qu’elle serve de prison aux anges",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu a confié la terre et les animaux à l’homme. Il devait en prendre soin et lui en rendre compte.",
+   "choices": [
+    {
+     "text": "Aucune autorité, il devait servir les animaux",
+     "correct": false
+    },
+    {
+     "text": "Dominer sur la terre et sur les animaux",
+     "correct": true
+    },
+    {
+     "text": "Décider lui-même du bien et du mal",
+     "correct": false
+    },
+    {
+     "text": "Dominer sur les anges et sur les étoiles",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "L’homme et la femme portent tous les deux cette image. Chaque personne que nous croisons a donc une grande valeur.",
+   "choices": [
+    {
+     "text": "Selon un modèle inconnu",
+     "correct": false
+    },
+    {
+     "text": "À l’image et à la ressemblance de Dieu",
+     "correct": true
+    },
+    {
+     "text": "À l’image des anges",
+     "correct": false
+    },
+    {
+     "text": "À la ressemblance des animaux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Personne n’y arrive par ses seules forces. Dieu nous rend saints à mesure que nous vivons près de lui.",
+   "choices": [
+    {
+     "text": "En devenant l’égal de Dieu",
+     "correct": false
+    },
+    {
+     "text": "En cherchant la puissance et la gloire",
+     "correct": false
+    },
+    {
+     "text": "En étant saint, car Dieu est saint",
+     "correct": true
+    },
+    {
+     "text": "En se faisant une statue de Dieu",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Nous venons du sol. Cela nous garde humbles, et cela rend plus beau encore ce que Dieu a fait de nous.",
+   "choices": [
+    {
+     "text": "De l’eau de la mer",
+     "correct": false
+    },
+    {
+     "text": "De la lumière du ciel",
+     "correct": false
+    },
+    {
+     "text": "D’une pierre précieuse",
+     "correct": false
+    },
+    {
+     "text": "De la poussière de la terre",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Le corps et le souffle de Dieu forment ensemble un être vivant. La Bible ne parle pas ici d’une âme qui vivrait à part.",
+   "choices": [
+    {
+     "text": "Dieu souffla dans ses narines un souffle de vie",
+     "correct": true
+    },
+    {
+     "text": "Un ange lui donna une âme séparée du corps",
+     "correct": false
+    },
+    {
+     "text": "Il mangea du fruit de l’arbre de la vie",
+     "correct": false
+    },
+    {
+     "text": "Il s’éveilla de lui-même après sept jours",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Prise du côté de l’homme, la femme est son égale et sa compagne. Le premier mariage a eu lieu en Éden.",
+   "choices": [
+    {
+     "text": "D’une côte de l’homme, pour être une aide semblable à lui",
+     "correct": true
+    },
+    {
+     "text": "De l’eau, pour dominer sur l’homme",
+     "correct": false
+    },
+    {
+     "text": "De la poussière, pour être la servante de l’homme",
+     "correct": false
+    },
+    {
+     "text": "D’une étoile, pour garder le jardin",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu n’était pas fatigué. Il a mis ce jour à part pour le passer avec nous, et Jésus rappelle que le sabbat a été fait pour l’homme.",
+   "choices": [
+    {
+     "text": "Il voulait un jour réservé aux seuls Juifs",
+     "correct": false
+    },
+    {
+     "text": "Il voulait un jour de plus pour travailler",
+     "correct": false
+    },
+    {
+     "text": "Il était fatigué et voulait reprendre des forces",
+     "correct": false
+    },
+    {
+     "text": "Il s’y reposa de son œuvre et le donna pour le bien de l’homme",
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "6": [
+  {
+   "answer": "Dieu a planté ce jardin lui-même, du côté de l’orient, et il y a installé l’homme.",
+   "choices": [
+    {
+     "text": "Dans la ville de Jérusalem",
+     "correct": false
+    },
+    {
+     "text": "Dans le désert de Juda",
+     "correct": false
+    },
+    {
+     "text": "Dans un jardin, en Éden",
+     "correct": true
+    },
+    {
+     "text": "Sur le mont Sinaï",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le jardin ne manquait de rien. Deux arbres avaient un sens particulier, celui de la vie et celui de la connaissance du bien et du mal.",
+   "choices": [
+    {
+     "text": "Uniquement l’arbre défendu et le serpent",
+     "correct": false
+    },
+    {
+     "text": "Des arbres de toute espèce, l’arbre de la vie et celui de la connaissance du bien et du mal",
+     "correct": true
+    },
+    {
+     "text": "Des maisons, des vignes et des champs cultivés",
+     "correct": false
+    },
+    {
+     "text": "Un temple de pierre, un autel et des vases d’or",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Un seul arbre était interdit, au milieu de beaucoup d’autres. L’homme restait libre d’obéir ou non.",
+   "choices": [
+    {
+     "text": "De ne pas manger de l’arbre de la connaissance du bien et du mal",
+     "correct": true
+    },
+    {
+     "text": "De quitter le jardin après sept jours",
+     "correct": false
+    },
+    {
+     "text": "De ne manger d’aucun arbre du jardin",
+     "correct": false
+    },
+    {
+     "text": "De ne pas donner de nom aux animaux",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le serpent commence par une simple question. Le doute est entré par là.",
+   "choices": [
+    {
+     "text": "« Quittez ce jardin, car il est dangereux. »",
+     "correct": false
+    },
+    {
+     "text": "« Dieu vous permet maintenant de manger de cet arbre. »",
+     "correct": false
+    },
+    {
+     "text": "« Dieu a-t-il réellement dit : Vous ne mangerez pas de tous les arbres du jardin ? »",
+     "correct": true
+    },
+    {
+     "text": "« Obéissez à Dieu et vous vivrez longtemps. »",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Ève connaissait bien l’ordre de Dieu. Elle ne pouvait pas dire qu’elle l’ignorait.",
+   "choices": [
+    {
+     "text": "Dieu a défendu l’arbre du milieu, de peur que nous ne mourions",
+     "correct": true
+    },
+    {
+     "text": "Nous ne savons pas ce que Dieu a dit",
+     "correct": false
+    },
+    {
+     "text": "Dieu ne nous a rien défendu dans ce jardin",
+     "correct": false
+    },
+    {
+     "text": "Dieu nous a défendu tous les arbres du jardin",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu avait dit « tu mourras », et le serpent dit le contraire. Ce vieux mensonge circule encore.",
+   "choices": [
+    {
+     "text": "Que Dieu les chasserait s’ils obéissaient",
+     "correct": false
+    },
+    {
+     "text": "Que Dieu leur pardonnerait toujours",
+     "correct": false
+    },
+    {
+     "text": "Que le fruit de l’arbre était amer",
+     "correct": false
+    },
+    {
+     "text": "Qu’ils ne mourraient pas et seraient comme des dieux",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Ils ont eu honte, puis ils se sont cachés. La douleur, le travail pénible et la mort sont entrés dans leur vie.",
+   "choices": [
+    {
+     "text": "Ils quittèrent le jardin sans permission, ce qui amena la famine",
+     "correct": false
+    },
+    {
+     "text": "Ils tuèrent un animal, ce qui amena le déluge",
+     "correct": false
+    },
+    {
+     "text": "Ils adorèrent une idole, ce qui amena l’exil",
+     "correct": false
+    },
+    {
+     "text": "Ils mangèrent du fruit défendu, ce qui amena la souffrance et la mort",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Nous héritons d’un monde abîmé et nous péchons à notre tour. Voilà pourquoi tout le monde meurt.",
+   "choices": [
+    {
+     "text": "Le péché et la mort pour tous les hommes",
+     "correct": true
+    },
+    {
+     "text": "La mort pour Adam seul",
+     "correct": false
+    },
+    {
+     "text": "Aucune conséquence pour ses descendants",
+     "correct": false
+    },
+    {
+     "text": "Une vie plus longue et plus sage",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "7": [
+  {
+   "answer": "Dieu a donné cette promesse le jour même de la chute. Le Sauveur serait blessé, mais il écraserait le serpent.",
+   "choices": [
+    {
+     "text": "Le serpent deviendrait leur serviteur",
+     "correct": false
+    },
+    {
+     "text": "Ils ne connaîtraient jamais la mort",
+     "correct": false
+    },
+    {
+     "text": "La postérité de la femme écraserait la tête du serpent",
+     "correct": true
+    },
+    {
+     "text": "Ils retourneraient dans le jardin après un an",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Paul remarque que le mot est au singulier. La promesse faite à Abraham visait une personne, Jésus.",
+   "choices": [
+    {
+     "text": "Du roi David",
+     "correct": false
+    },
+    {
+     "text": "De Moïse",
+     "correct": false
+    },
+    {
+     "text": "De Christ",
+     "correct": true
+    },
+    {
+     "text": "De tous les rois d’Israël",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Les Samaritains l’ont reconnu après l’avoir écouté eux-mêmes. Pierre l’a redit devant le tribunal qui l’interrogeait.",
+   "choices": [
+    {
+     "text": "L’ange Gabriel",
+     "correct": false
+    },
+    {
+     "text": "Le prophète Élie",
+     "correct": false
+    },
+    {
+     "text": "Jésus-Christ",
+     "correct": true
+    },
+    {
+     "text": "L’apôtre Pierre",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Pierre l’affirme devant les chefs du peuple. Aucun autre nom ne peut nous sauver.",
+   "choices": [
+    {
+     "text": "Oui, nos bonnes œuvres peuvent nous sauver",
+     "correct": false
+    },
+    {
+     "text": "Oui, chaque religion a son sauveur",
+     "correct": false
+    },
+    {
+     "text": "Oui, les saints et les anges peuvent nous sauver",
+     "correct": false
+    },
+    {
+     "text": "Non, il n’y a de salut en aucun autre",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Paul n’avait pas honte de l’Évangile, car il en voyait la puissance dans la vie des gens.",
+   "choices": [
+    {
+     "text": "Par les étoiles",
+     "correct": false
+    },
+    {
+     "text": "Par les ancêtres",
+     "correct": false
+    },
+    {
+     "text": "Par la philosophie",
+     "correct": false
+    },
+    {
+     "text": "Par l’Évangile",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "C’est sans doute le verset le plus connu de la Bible. Dieu a donné son Fils parce qu’il nous aime.",
+   "choices": [
+    {
+     "text": "La demande des anges",
+     "correct": false
+    },
+    {
+     "text": "Son amour pour le monde",
+     "correct": true
+    },
+    {
+     "text": "Les mérites de l’homme",
+     "correct": false
+    },
+    {
+     "text": "La peur de Satan",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Personne n’est exclu d’avance. Dieu désire que chacun soit sauvé, et il laisse chacun répondre.",
+   "choices": [
+    {
+     "text": "Cent quarante-quatre personnes",
+     "correct": false
+    },
+    {
+     "text": "Ceux qui ne pèchent jamais",
+     "correct": false
+    },
+    {
+     "text": "Tous les hommes",
+     "correct": true
+    },
+    {
+     "text": "Les Juifs seulement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus est vivant et il prie pour nous en ce moment. Aucun cas n’est trop difficile pour lui.",
+   "choices": [
+    {
+     "text": "Oui, elle a pris fin avec les apôtres",
+     "correct": false
+    },
+    {
+     "text": "Oui, elle dépend de notre richesse",
+     "correct": false
+    },
+    {
+     "text": "Non, Jésus peut sauver parfaitement ceux qui s’approchent de Dieu par lui",
+     "correct": true
+    },
+    {
+     "text": "Oui, elle ne couvre que les petits péchés",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "8": [
+  {
+   "answer": "Les disciples avaient peur de rester seuls. Jésus leur promet quelqu’un qui ne les quittera pas.",
+   "choices": [
+    {
+     "text": "La venue d’un autre consolateur",
+     "correct": true
+    },
+    {
+     "text": "La reconstruction du temple",
+     "correct": false
+    },
+    {
+     "text": "La victoire sur les Romains",
+     "correct": false
+    },
+    {
+     "text": "Une vie sans aucune épreuve",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus le nomme clairement. L’Esprit enseigne et rappelle ce que Jésus a dit.",
+   "choices": [
+    {
+     "text": "Le Saint-Esprit",
+     "correct": true
+    },
+    {
+     "text": "L’ange Gabriel",
+     "correct": false
+    },
+    {
+     "text": "L’apôtre Jean",
+     "correct": false
+    },
+    {
+     "text": "Le prophète Moïse",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Quand notre conscience se réveille, l’Esprit est à l’œuvre. Il nous montre notre faute et nous conduit au Sauveur.",
+   "choices": [
+    {
+     "text": "Donner la richesse et la gloire terrestre",
+     "correct": false
+    },
+    {
+     "text": "Convaincre le monde de péché, de justice et de jugement",
+     "correct": true
+    },
+    {
+     "text": "Juger les morts à la place de Christ",
+     "correct": false
+    },
+    {
+     "text": "Remplacer la Bible par des songes",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "L’Esprit a inspiré la Bible et nous aide à la comprendre. Demandez son aide avant chaque lecture.",
+   "choices": [
+    {
+     "text": "Dans les affaires et le commerce",
+     "correct": false
+    },
+    {
+     "text": "Dans les traditions des hommes",
+     "correct": false
+    },
+    {
+     "text": "Dans toute la vérité",
+     "correct": true
+    },
+    {
+     "text": "Dans la recherche des honneurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Nous ne pouvons pas deviner les pensées de Dieu. Son Esprit les connaît et nous les fait comprendre.",
+   "choices": [
+    {
+     "text": "Par les esprits des morts",
+     "correct": false
+    },
+    {
+     "text": "Par la seule intelligence humaine",
+     "correct": false
+    },
+    {
+     "text": "Par l’Esprit, qui sonde tout",
+     "correct": true
+    },
+    {
+     "text": "Par les astres et les signes du ciel",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Un père ne refuse pas du pain à son enfant. Dieu donne son Esprit bien plus volontiers encore, il suffit de le demander.",
+   "choices": [
+    {
+     "text": "Oui, mais seulement contre de l’argent",
+     "correct": false
+    },
+    {
+     "text": "Non, il le réservait aux apôtres",
+     "correct": false
+    },
+    {
+     "text": "Oui, il le donne à ceux qui le lui demandent",
+     "correct": true
+    },
+    {
+     "text": "Non, il faut d’abord être parfait",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "On attriste un ami quand on refuse de l’écouter. Il en va de même avec l’Esprit de Dieu.",
+   "choices": [
+    {
+     "text": "Ne pas parler du Saint-Esprit",
+     "correct": false
+    },
+    {
+     "text": "Ne pas demander le Saint-Esprit",
+     "correct": false
+    },
+    {
+     "text": "Ne pas attrister le Saint-Esprit",
+     "correct": true
+    },
+    {
+     "text": "Ne pas attendre le Saint-Esprit",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Pierre a répondu ainsi à la foule de la Pentecôte. Trois mille personnes ont été baptisées ce jour-là.",
+   "choices": [
+    {
+     "text": "Attendre sans rien changer",
+     "correct": false
+    },
+    {
+     "text": "Se repentir, être baptisé et obéir à Dieu",
+     "correct": true
+    },
+    {
+     "text": "Faire un long pèlerinage",
+     "correct": false
+    },
+    {
+     "text": "Payer une somme à l’Église",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "9": [
+  {
+   "answer": "Se repentir, c’est regretter sa faute et changer de direction. Dieu efface alors le passé.",
+   "choices": [
+    {
+     "text": "Les cacher et les oublier",
+     "correct": false
+    },
+    {
+     "text": "Nous repentir et nous convertir",
+     "correct": true
+    },
+    {
+     "text": "Les compenser par des dons",
+     "correct": false
+    },
+    {
+     "text": "Attendre qu’ils s’effacent avec le temps",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu est patient avec nous. Quand on comprend à quel point il est bon, on a envie de revenir à lui.",
+   "choices": [
+    {
+     "text": "Par ses propres mérites",
+     "correct": false
+    },
+    {
+     "text": "Par la bonté de Dieu",
+     "correct": true
+    },
+    {
+     "text": "Par la peur des hommes",
+     "correct": false
+    },
+    {
+     "text": "Par la contrainte de l’Église",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "David ne cherche pas d’excuse. Il dit simplement à Dieu qu’il a péché.",
+   "choices": [
+    {
+     "text": "Reconnaître son péché avec une crainte sincère",
+     "correct": true
+    },
+    {
+     "text": "Accuser les autres de sa faute",
+     "correct": false
+    },
+    {
+     "text": "Désespérer du pardon de Dieu",
+     "correct": false
+    },
+    {
+     "text": "Se justifier devant Dieu",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le proverbe demande deux choses, avouer et abandonner. L’une sans l’autre ne suffit pas.",
+   "choices": [
+    {
+     "text": "Les cacher pour éviter la honte",
+     "correct": false
+    },
+    {
+     "text": "Avouer ses transgressions et les délaisser",
+     "correct": true
+    },
+    {
+     "text": "Les avouer, puis recommencer",
+     "correct": false
+    },
+    {
+     "text": "Les expliquer par les circonstances",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "David s’adresse directement à l’Éternel. Nous pouvons faire comme lui, à tout moment.",
+   "choices": [
+    {
+     "text": "À Dieu",
+     "correct": true
+    },
+    {
+     "text": "À personne",
+     "correct": false
+    },
+    {
+     "text": "Aux anges",
+     "correct": false
+    },
+    {
+     "text": "Aux ancêtres",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Une excuse sincère compte beaucoup. Si nous avons pris quelque chose, il faut aussi le rendre.",
+   "choices": [
+    {
+     "text": "Avouer notre faute et réparer le tort",
+     "correct": true
+    },
+    {
+     "text": "Attendre que la personne oublie",
+     "correct": false
+    },
+    {
+     "text": "Éviter de la rencontrer",
+     "correct": false
+    },
+    {
+     "text": "Prier sans rien dire à la personne",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jean ne met pas de condition cachée. Dieu tient parole quand nous avouons nos péchés.",
+   "choices": [
+    {
+     "text": "Dieu lui donne une longue vie sans maladie",
+     "correct": false
+    },
+    {
+     "text": "Dieu lui pardonne après la mort",
+     "correct": false
+    },
+    {
+     "text": "Dieu lui pardonne et le purifie de toute iniquité",
+     "correct": true
+    },
+    {
+     "text": "Dieu lui pardonne une seule fois",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "On peut marcher vers l’orient toute sa vie sans jamais atteindre l’occident. Dieu met cette distance entre nous et nos fautes.",
+   "choices": [
+    {
+     "text": "Il les fait porter à nos enfants",
+     "correct": false
+    },
+    {
+     "text": "Il les éloigne de nous comme l’orient de l’occident",
+     "correct": true
+    },
+    {
+     "text": "Il les efface pour une année seulement",
+     "correct": false
+    },
+    {
+     "text": "Il les garde pour nous les reprocher",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "10": [
+  {
+   "answer": "Un arbre se reconnaît à ses fruits. Quand la repentance est vraie, la vie change peu à peu.",
+   "choices": [
+    {
+     "text": "Une offrande pour payer le péché",
+     "correct": false
+    },
+    {
+     "text": "La conversion et des fruits dignes de la repentance",
+     "correct": true
+    },
+    {
+     "text": "Une longue tristesse sans espérance",
+     "correct": false
+    },
+    {
+     "text": "Une vie inchangée, puisque Dieu pardonne",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Un petit enfant fait confiance et se laisse conduire. Jésus attend cela de nous.",
+   "choices": [
+    {
+     "text": "Occuper une fonction dans l’Église",
+     "correct": false
+    },
+    {
+     "text": "Appartenir à une famille chrétienne",
+     "correct": false
+    },
+    {
+     "text": "Se convertir et devenir comme un petit enfant",
+     "correct": true
+    },
+    {
+     "text": "Avoir une grande instruction religieuse",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "On ne naît pas enfant de Dieu par sa famille. On le devient en accueillant Jésus.",
+   "choices": [
+    {
+     "text": "En recevant Jésus et en croyant en son nom",
+     "correct": true
+    },
+    {
+     "text": "En étant riche en bonnes œuvres",
+     "correct": false
+    },
+    {
+     "text": "En le décidant par sa seule volonté",
+     "correct": false
+    },
+    {
+     "text": "En naissant de parents croyants",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Nicodème était un homme instruit et respecté. Jésus lui dit pourtant qu’il doit recommencer à zéro.",
+   "choices": [
+    {
+     "text": "Il suffit d’être un docteur de la loi pour voir le royaume de Dieu",
+     "correct": false
+    },
+    {
+     "text": "Seuls les enfants peuvent entrer dans le royaume de Dieu",
+     "correct": false
+    },
+    {
+     "text": "Si un homme ne naît pas de nouveau, il ne peut voir le royaume de Dieu",
+     "correct": true
+    },
+    {
+     "text": "Le royaume de Dieu est réservé au peuple d’Israël",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Nicodème pensait à une naissance du corps. Jésus lui parlait du cœur.",
+   "choices": [
+    {
+     "text": "« Je sais déjà toutes ces choses. »",
+     "correct": false
+    },
+    {
+     "text": "« Seigneur, je crois et je veux être baptisé. »",
+     "correct": false
+    },
+    {
+     "text": "« Comment un homme peut-il naître quand il est vieux ? »",
+     "correct": true
+    },
+    {
+     "text": "« Montre-nous un signe du ciel. »",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "L’eau fait penser au baptême. L’Esprit agit comme le vent, on ne le voit pas mais on en voit les effets.",
+   "choices": [
+    {
+     "text": "Il faut naître dans le peuple d’Israël",
+     "correct": false
+    },
+    {
+     "text": "Il faut revivre sur la terre dans un autre corps",
+     "correct": false
+    },
+    {
+     "text": "Il faut retourner dans le sein de sa mère",
+     "correct": false
+    },
+    {
+     "text": "Il faut naître d’eau et d’Esprit",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Une graine contient déjà la vie. La Parole, reçue dans le cœur, fait naître une vie nouvelle.",
+   "choices": [
+    {
+     "text": "Elle sert seulement à nous condamner",
+     "correct": false
+    },
+    {
+     "text": "Elle remplace l’action du Saint-Esprit",
+     "correct": false
+    },
+    {
+     "text": "Elle n’y joue aucun rôle",
+     "correct": false
+    },
+    {
+     "text": "Elle est la semence incorruptible qui nous régénère",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Cela se voit dans la vie de tous les jours. Celui qui est né de Dieu peut tomber, mais il ne s’installe plus dans le péché.",
+   "choices": [
+    {
+     "text": "Il n’a plus jamais de difficultés",
+     "correct": false
+    },
+    {
+     "text": "Il pratique la justice et ne vit plus dans le péché",
+     "correct": true
+    },
+    {
+     "text": "Il connaît beaucoup de versets par cœur",
+     "correct": false
+    },
+    {
+     "text": "Il parle mieux que les autres",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "11": [
+  {
+   "answer": "David aimait la loi de Dieu. Il y trouvait de la joie, de la sagesse et du repos pour son âme.",
+   "choices": [
+    {
+     "text": "Elle est utile pour un temps seulement",
+     "correct": false
+    },
+    {
+     "text": "Elle est lourde et décourage",
+     "correct": false
+    },
+    {
+     "text": "Elle est réservée aux prêtres",
+     "correct": false
+    },
+    {
+     "text": "Elle est parfaite et restaure l’âme",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Paul prêchait la grâce, et il parlait de la loi avec beaucoup de respect.",
+   "choices": [
+    {
+     "text": "Elle est mauvaise et injuste",
+     "correct": false
+    },
+    {
+     "text": "Elle est ancienne et dépassée",
+     "correct": false
+    },
+    {
+     "text": "Elle est sainte, juste et bonne",
+     "correct": true
+    },
+    {
+     "text": "Elle est humaine et imparfaite",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Salomon avait tout essayé dans sa vie. Voici la conclusion à laquelle il est arrivé.",
+   "choices": [
+    {
+     "text": "Craindre Dieu et observer ses commandements",
+     "correct": true
+    },
+    {
+     "text": "Vivre selon ses propres désirs",
+     "correct": false
+    },
+    {
+     "text": "Suivre les coutumes de son peuple",
+     "correct": false
+    },
+    {
+     "text": "Rechercher la richesse et les honneurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus renvoie le jeune homme aux commandements. L’obéissance n’achète pas le ciel, elle montre à qui nous appartenons.",
+   "choices": [
+    {
+     "text": "« Les commandements ne sont plus nécessaires. »",
+     "correct": false
+    },
+    {
+     "text": "« Chacun peut choisir ses propres commandements. »",
+     "correct": false
+    },
+    {
+     "text": "« Si tu veux entrer dans la vie, observe les commandements. »",
+     "correct": true
+    },
+    {
+     "text": "« Observe seulement le premier commandement. »",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Une chaîne se casse quand un seul maillon lâche. La loi forme un tout, donné par le même Dieu.",
+   "choices": [
+    {
+     "text": "Non, pécher contre un seul commandement rend coupable de tous",
+     "correct": true
+    },
+    {
+     "text": "Oui, si on observe les neuf autres",
+     "correct": false
+    },
+    {
+     "text": "Oui, car la foi permet de désobéir",
+     "correct": false
+    },
+    {
+     "text": "Oui, si la faute reste secrète",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le mot est fort et il vient de Jean, l’apôtre de l’amour. Nos actes doivent suivre nos paroles.",
+   "choices": [
+    {
+     "text": "Un menteur",
+     "correct": true
+    },
+    {
+     "text": "Un sage",
+     "correct": false
+    },
+    {
+     "text": "Un serviteur fidèle",
+     "correct": false
+    },
+    {
+     "text": "Un prophète",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Cet arbre reste vert même en saison sèche, car ses racines touchent l’eau.",
+   "choices": [
+    {
+     "text": "À une vague agitée par le vent",
+     "correct": false
+    },
+    {
+     "text": "À un arbre planté près d’un courant d’eau",
+     "correct": true
+    },
+    {
+     "text": "À une maison bâtie sur le sable",
+     "correct": false
+    },
+    {
+     "text": "À une herbe qui sèche au soleil",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Paul répond « Loin de là ! ». La grâce pardonne nos fautes et nous donne envie d’obéir.",
+   "choices": [
+    {
+     "text": "Non, elle confirme la loi",
+     "correct": true
+    },
+    {
+     "text": "Oui, sauf pour les Juifs",
+     "correct": false
+    },
+    {
+     "text": "Oui, elle la remplace entièrement",
+     "correct": false
+    },
+    {
+     "text": "Oui, pour ceux qui sont baptisés",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jean décrit un peuple patient, qui garde les commandements et reste attaché à Jésus.",
+   "choices": [
+    {
+     "text": "Ils connaissent la date du retour de Jésus",
+     "correct": false
+    },
+    {
+     "text": "Ils font de grands miracles et prospèrent",
+     "correct": false
+    },
+    {
+     "text": "Ils gardent les commandements de Dieu et la foi de Jésus",
+     "correct": true
+    },
+    {
+     "text": "Ils sont les plus nombreux sur la terre",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "12": [
+  {
+   "answer": "Les quatre premiers commandements parlent de notre relation avec Dieu. Les six autres parlent de nos relations avec les autres.",
+   "choices": [
+    {
+     "text": "La prière que Jésus enseigna à ses disciples",
+     "correct": false
+    },
+    {
+     "text": "Les dix commandements donnés en Exode 20, du culte de Dieu seul à la défense de convoiter",
+     "correct": true
+    },
+    {
+     "text": "Les lois sur les sacrifices et les fêtes d’Israël",
+     "correct": false
+    },
+    {
+     "text": "Les béatitudes prononcées par Jésus sur la montagne",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le peuple tremblait au pied de la montagne. Personne n’a pu oublier ce jour.",
+   "choices": [
+    {
+     "text": "Dans le temple de Jérusalem, pendant une fête",
+     "correct": false
+    },
+    {
+     "text": "Au bord de la mer Rouge, au milieu de la nuit",
+     "correct": false
+    },
+    {
+     "text": "Sur le mont Sinaï, au milieu du feu, des tonnerres et des éclairs",
+     "correct": true
+    },
+    {
+     "text": "Dans le jardin d’Éden, au soir du sixième jour",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu n’a chargé personne d’écrire à sa place. Il a gravé ces paroles dans la pierre, de son propre doigt.",
+   "choices": [
+    {
+     "text": "Il les transmit de bouche à oreille aux anciens",
+     "correct": false
+    },
+    {
+     "text": "Il les fit écrire par un ange sur un rouleau",
+     "correct": false
+    },
+    {
+     "text": "Il les montra à Moïse dans un songe",
+     "correct": false
+    },
+    {
+     "text": "Il les écrivit de son doigt sur des tables de pierre",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Une alliance est un engagement entre deux parties. Ces tables en étaient le texte.",
+   "choices": [
+    {
+     "text": "Les tables de l’alliance",
+     "correct": true
+    },
+    {
+     "text": "Les tables des pains",
+     "correct": false
+    },
+    {
+     "text": "Les tables des généalogies",
+     "correct": false
+    },
+    {
+     "text": "Les tables des sacrifices",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu ne supprime pas sa loi. Il la met en nous et nous donne son Esprit pour la suivre.",
+   "choices": [
+    {
+     "text": "Nulle part, elle est supprimée",
+     "correct": false
+    },
+    {
+     "text": "Dans le cœur et dans l’esprit",
+     "correct": true
+    },
+    {
+     "text": "Sur de nouvelles tables de pierre",
+     "correct": false
+    },
+    {
+     "text": "Sur les murs des églises",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus le dit lui-même, pas une lettre ne tombera. Il a vécu la loi parfaitement.",
+   "choices": [
+    {
+     "text": "Oui, il a ajouté un onzième commandement",
+     "correct": false
+    },
+    {
+     "text": "Non, il est venu pour l’accomplir",
+     "correct": true
+    },
+    {
+     "text": "Oui, il l’a abolie à la croix",
+     "correct": false
+    },
+    {
+     "text": "Oui, il a supprimé le quatrième commandement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Tout tient dans l’amour. Quand on aime Dieu et son prochain, on respecte les dix commandements.",
+   "choices": [
+    {
+     "text": "Aimer ses amis et haïr ses ennemis",
+     "correct": false
+    },
+    {
+     "text": "Offrir des sacrifices et observer les fêtes",
+     "correct": false
+    },
+    {
+     "text": "Aimer Dieu de tout son cœur et son prochain comme soi-même",
+     "correct": true
+    },
+    {
+     "text": "Ne faire de tort à personne et rester chez soi",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "La colère et le regard comptent déjà. Jésus veut guérir le cœur, là où le péché commence.",
+   "choices": [
+    {
+     "text": "Seulement dans les actes visibles",
+     "correct": false
+    },
+    {
+     "text": "Jusque dans les pensées et les intentions du cœur",
+     "correct": true
+    },
+    {
+     "text": "Selon les traditions des pharisiens",
+     "correct": false
+    },
+    {
+     "text": "Seulement le jour du sabbat",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Écouter la loi ne suffit pas, il faut la vivre. Jacques rappelle aussi que Dieu tient compte de la miséricorde.",
+   "choices": [
+    {
+     "text": "D’après notre connaissance de la Bible",
+     "correct": false
+    },
+    {
+     "text": "D’après l’opinion de notre entourage",
+     "correct": false
+    },
+    {
+     "text": "D’après les coutumes de notre pays",
+     "correct": false
+    },
+    {
+     "text": "D’après la loi de Dieu, la loi de liberté",
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "13": [
+  {
+   "answer": "Dieu dit « souviens-toi ». Il savait que nous risquions d’oublier ce jour.",
+   "choices": [
+    {
+     "text": "Se reposer le jour de son choix dans la semaine",
+     "correct": false
+    },
+    {
+     "text": "Se souvenir du septième jour pour le sanctifier et n’y faire aucun ouvrage",
+     "correct": true
+    },
+    {
+     "text": "Travailler sept jours et prier chaque soir",
+     "correct": false
+    },
+    {
+     "text": "Se reposer le premier jour de la semaine",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus voit le sabbat comme un cadeau. Nous en avons besoin pour souffler et pour retrouver Dieu.",
+   "choices": [
+    {
+     "text": "Pour le bien de l’homme",
+     "correct": true
+    },
+    {
+     "text": "Pour les prêtres seulement",
+     "correct": false
+    },
+    {
+     "text": "Pour punir l’homme",
+     "correct": false
+    },
+    {
+     "text": "Pour les animaux seulement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le peuple juif n’existait pas encore. Le sabbat a été donné à toute la famille humaine, dès la première semaine.",
+   "choices": [
+    {
+     "text": "Au temps du roi David",
+     "correct": false
+    },
+    {
+     "text": "À la sortie d’Égypte",
+     "correct": false
+    },
+    {
+     "text": "Au septième jour de la création",
+     "correct": true
+    },
+    {
+     "text": "À la résurrection de Jésus",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu a donné l’exemple en s’arrêtant lui-même. Il a ensuite béni ce jour, et aucun autre n’a reçu cette bénédiction.",
+   "choices": [
+    {
+     "text": "Il le rendit plus long que les autres",
+     "correct": false
+    },
+    {
+     "text": "Il y créa l’homme et la femme",
+     "correct": false
+    },
+    {
+     "text": "Il s’y reposa, le bénit et le sanctifia",
+     "correct": true
+    },
+    {
+     "text": "Il y fit briller une lumière spéciale",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le commandement parle du septième jour, celui que nous appelons samedi. Dieu dit que ce jour est à lui.",
+   "choices": [
+    {
+     "text": "Un jour sur sept, au choix de chacun",
+     "correct": false
+    },
+    {
+     "text": "Le sixième jour, jour de l’homme",
+     "correct": false
+    },
+    {
+     "text": "Le premier jour, jour de la lumière",
+     "correct": false
+    },
+    {
+     "text": "Le septième jour, jour du repos de l’Éternel",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Luc précise que c’était son habitude. Jésus passait le sabbat avec les croyants, autour des Écritures.",
+   "choices": [
+    {
+     "text": "Il se reposait le premier jour",
+     "correct": false
+    },
+    {
+     "text": "Il restait seul et ne guérissait personne",
+     "correct": false
+    },
+    {
+     "text": "Il allait à la synagogue, selon sa coutume",
+     "correct": true
+    },
+    {
+     "text": "Il travaillait comme les autres jours",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "À Antioche, presque toute la ville est revenue l’écouter le sabbat suivant.",
+   "choices": [
+    {
+     "text": "Il se rendait à la synagogue et expliquait les Écritures",
+     "correct": true
+    },
+    {
+     "text": "Il se reposait sans rencontrer personne",
+     "correct": false
+    },
+    {
+     "text": "Il fabriquait des tentes pour les vendre",
+     "correct": false
+    },
+    {
+     "text": "Il voyageait d’une ville à l’autre",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Chaque semaine, le sabbat nous rappelle qui est notre Dieu.",
+   "choices": [
+    {
+     "text": "Un simple jour de congé",
+     "correct": false
+    },
+    {
+     "text": "Une punition pour ses fautes",
+     "correct": false
+    },
+    {
+     "text": "Un signe entre Dieu et lui",
+     "correct": true
+    },
+    {
+     "text": "Une coutume venue des nations",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "14": [
+  {
+   "answer": "Tout est à lui, et nous aussi. Nous prenons soin de ce qu’il nous confie.",
+   "choices": [
+    {
+     "text": "Les rois de la terre",
+     "correct": false
+    },
+    {
+     "text": "Les riches",
+     "correct": false
+    },
+    {
+     "text": "Ceux qui la cultivent",
+     "correct": false
+    },
+    {
+     "text": "L’Éternel",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Le soleil se lève aussi sur ceux qui oublient Dieu. Jésus nous demande d’aimer de cette façon.",
+   "choices": [
+    {
+     "text": "Les ancêtres",
+     "correct": false
+    },
+    {
+     "text": "Les esprits de la nature",
+     "correct": false
+    },
+    {
+     "text": "Le hasard",
+     "correct": false
+    },
+    {
+     "text": "Notre Père qui est dans les cieux",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Le cultivateur sème et arrose. Dieu fait pousser.",
+   "choices": [
+    {
+     "text": "La terre, d’elle-même",
+     "correct": false
+    },
+    {
+     "text": "L’homme, par son savoir",
+     "correct": false
+    },
+    {
+     "text": "Les anges",
+     "correct": false
+    },
+    {
+     "text": "Dieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Moïse met le peuple en garde contre l’orgueil. Même la force de travailler vient de Dieu.",
+   "choices": [
+    {
+     "text": "Notre propre force",
+     "correct": false
+    },
+    {
+     "text": "La chance",
+     "correct": false
+    },
+    {
+     "text": "L’Éternel, notre Dieu",
+     "correct": true
+    },
+    {
+     "text": "Nos relations",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le mot « dîme » veut dire « un dixième ». Cette part appartient à l’Éternel.",
+   "choices": [
+    {
+     "text": "Ce qui nous reste en trop",
+     "correct": false
+    },
+    {
+     "text": "La dîme, le dixième",
+     "correct": true
+    },
+    {
+     "text": "La moitié de nos biens",
+     "correct": false
+    },
+    {
+     "text": "Le vingtième",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Les lévites n’avaient pas reçu de terres. La dîme les faisait vivre, et Paul applique ce principe à ceux qui annoncent l’Évangile.",
+   "choices": [
+    {
+     "text": "À organiser les fêtes des familles",
+     "correct": false
+    },
+    {
+     "text": "À faire vivre ceux qui se consacrent au service de Dieu",
+     "correct": true
+    },
+    {
+     "text": "À payer les impôts du roi",
+     "correct": false
+    },
+    {
+     "text": "À enrichir les dirigeants du peuple",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le reproche surprend le peuple, qui demande en quoi il a trompé Dieu. La réponse est directe.",
+   "choices": [
+    {
+     "text": "De trop donner aux pauvres",
+     "correct": false
+    },
+    {
+     "text": "De l’oublier dans la prière",
+     "correct": false
+    },
+    {
+     "text": "De trop travailler",
+     "correct": false
+    },
+    {
+     "text": "De le tromper",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Dieu va jusqu’à dire « mettez-moi à l’épreuve ». Il s’engage à prendre soin de ceux qui lui font confiance.",
+   "choices": [
+    {
+     "text": "Une vie sans travail ni effort",
+     "correct": false
+    },
+    {
+     "text": "Le pouvoir sur les autres nations",
+     "correct": false
+    },
+    {
+     "text": "Le pardon de tous les péchés sans repentance",
+     "correct": false
+    },
+    {
+     "text": "Les écluses des cieux ouvertes et la bénédiction en abondance",
+     "correct": true
+    }
+   ]
+  }
+ ],
+ "15": [
+  {
+   "answer": "C’est le chemin inverse de la création. Le souffle s’en va et le corps redevient poussière.",
+   "choices": [
+    {
+     "text": "Il monte aussitôt au ciel",
+     "correct": false
+    },
+    {
+     "text": "Il expire et retourne à la poussière",
+     "correct": true
+    },
+    {
+     "text": "Il revient dans un autre corps",
+     "correct": false
+    },
+    {
+     "text": "Il devient un ange",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le psaume parle du jour même de la mort. Le mort attend, sans le savoir, le matin de la résurrection.",
+   "choices": [
+    {
+     "text": "Oui, il pense mais ne parle pas",
+     "correct": false
+    },
+    {
+     "text": "Oui, il se souvient de sa famille",
+     "correct": false
+    },
+    {
+     "text": "Oui, pendant quarante jours",
+     "correct": false
+    },
+    {
+     "text": "Non, ses pensées périssent ce jour-là",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Cette parole nous protège. Si les morts ne savent rien, ceux qui prétendent leur parler nous trompent.",
+   "choices": [
+    {
+     "text": "Oui, ils peuvent nous conseiller",
+     "correct": false
+    },
+    {
+     "text": "Non, les morts ne savent rien",
+     "correct": true
+    },
+    {
+     "text": "Oui, ils nous voient du ciel",
+     "correct": false
+    },
+    {
+     "text": "Oui, mais seulement la nuit",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus a dit que Lazare dormait, puis il l’a réveillé. Celui qui dort ne sent pas le temps passer.",
+   "choices": [
+    {
+     "text": "Une naissance",
+     "correct": false
+    },
+    {
+     "text": "Un sommeil",
+     "correct": true
+    },
+    {
+     "text": "Un voyage",
+     "correct": false
+    },
+    {
+     "text": "Une illusion",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Daniel dit qu’ils se réveilleront. La tombe n’est donc pas leur dernière demeure.",
+   "choices": [
+    {
+     "text": "La maison de leur famille",
+     "correct": false
+    },
+    {
+     "text": "Le ciel des anges",
+     "correct": false
+    },
+    {
+     "text": "Un lieu de purification",
+     "correct": false
+    },
+    {
+     "text": "La poussière de la terre",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "David aimait Dieu, et pourtant Pierre dit qu’il n’est pas monté au ciel. Il attend la résurrection comme les autres.",
+   "choices": [
+    {
+     "text": "Il est mort, enseveli, et n’est pas monté au ciel",
+     "correct": true
+    },
+    {
+     "text": "Il vit au ciel et prie pour nous",
+     "correct": false
+    },
+    {
+     "text": "Il est revenu sous les traits d’un autre roi",
+     "correct": false
+    },
+    {
+     "text": "Il est monté au ciel comme Élie",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jésus appellera, et les tombes s’ouvriront. Les justes se lèveront pour la vie à son retour, les autres pour le jugement.",
+   "choices": [
+    {
+     "text": "Quand leur famille les appelle",
+     "correct": false
+    },
+    {
+     "text": "À la résurrection, quand ils entendront la voix de Jésus",
+     "correct": true
+    },
+    {
+     "text": "Dès leur dernier souffle",
+     "correct": false
+    },
+    {
+     "text": "Trois jours après leur mort",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "16": [
+  {
+   "answer": "Nous n’avons qu’une vie sur cette terre avant le jugement. Celui qui jugera est aussi celui qui est mort pour nous.",
+   "choices": [
+    {
+     "text": "Le jugement devant le tribunal de Christ",
+     "correct": true
+    },
+    {
+     "text": "Une seconde vie sur cette terre",
+     "correct": false
+    },
+    {
+     "text": "Une longue purification par le feu",
+     "correct": false
+    },
+    {
+     "text": "Le salut automatique après la mort",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Personne n’y échappe, et rien ne reste caché. Le croyant peut compter sur Jésus ce jour-là.",
+   "choices": [
+    {
+     "text": "Tous, les justes et les méchants",
+     "correct": true
+    },
+    {
+     "text": "Les païens seulement",
+     "correct": false
+    },
+    {
+     "text": "Les méchants seulement",
+     "correct": false
+    },
+    {
+     "text": "Les vivants seulement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Salomon termine son livre là-dessus. Dieu juge d’après sa loi, la même pour tout le monde.",
+   "choices": [
+    {
+     "text": "D’après les commandements de Dieu",
+     "correct": true
+    },
+    {
+     "text": "D’après notre rang dans la société",
+     "correct": false
+    },
+    {
+     "text": "D’après l’avis de nos voisins",
+     "correct": false
+    },
+    {
+     "text": "D’après nos richesses",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Rien ne se perd, ni le bien ni le mal. Jean voit aussi un autre livre, le livre de vie.",
+   "choices": [
+    {
+     "text": "Sur des tables de pierre",
+     "correct": false
+    },
+    {
+     "text": "Dans la mémoire des hommes",
+     "correct": false
+    },
+    {
+     "text": "Il n’en reste aucun souvenir",
+     "correct": false
+    },
+    {
+     "text": "Dans des livres ouverts au jugement",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Daniel voit une vraie séance de tribunal, avec un juge, des témoins et des livres ouverts.",
+   "choices": [
+    {
+     "text": "L’Ancien des jours est assis, et les livres sont ouverts",
+     "correct": true
+    },
+    {
+     "text": "Les apôtres se réunissent à Jérusalem",
+     "correct": false
+    },
+    {
+     "text": "Un ange seul prononce la sentence sur une montagne",
+     "correct": false
+    },
+    {
+     "text": "Un roi terrestre juge les nations dans son palais",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jacques cite deux des dix commandements. C’est bien cette loi qui servira de règle.",
+   "choices": [
+    {
+     "text": "La loi de liberté, les commandements de Dieu",
+     "correct": true
+    },
+    {
+     "text": "La loi des pharisiens",
+     "correct": false
+    },
+    {
+     "text": "La loi du pays de chacun",
+     "correct": false
+    },
+    {
+     "text": "La loi du plus fort",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Quand Jésus reviendra, il apportera à chacun ce qui lui revient. Son cas aura donc été examiné avant. Les adventistes placent le début de ce jugement en 1844, d’après Daniel 8 : 14.",
+   "choices": [
+    {
+     "text": "Le jour de la mort de chacun, dans sa tombe",
+     "correct": false
+    },
+    {
+     "text": "Mille ans après la création de la nouvelle terre",
+     "correct": false
+    },
+    {
+     "text": "Avant le retour de Jésus, qui vient rendre à chacun selon ses œuvres",
+     "correct": true
+    },
+    {
+     "text": "Pendant le séjour d’Israël en Égypte",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Ce message part vers tous les peuples. Il nous invite à adorer celui qui a tout créé.",
+   "choices": [
+    {
+     "text": "« Ne craignez rien, car il n’y aura pas de jugement »",
+     "correct": false
+    },
+    {
+     "text": "« Bâtissez une tour qui monte jusqu’au ciel »",
+     "correct": false
+    },
+    {
+     "text": "« Craignez Dieu et donnez-lui gloire, car l’heure de son jugement est venue »",
+     "correct": true
+    },
+    {
+     "text": "« Attendez la mort, vous aurez une seconde chance »",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "17": [
+  {
+   "answer": "Pierre parle du feu, puis il regarde plus loin. Dieu prépare un monde où l’on vivra dans la justice.",
+   "choices": [
+    {
+     "text": "Un nouveau déluge",
+     "correct": false
+    },
+    {
+     "text": "De nouveaux cieux et une nouvelle terre",
+     "correct": true
+    },
+    {
+     "text": "Une terre vide pour toujours",
+     "correct": false
+    },
+    {
+     "text": "Un nouvel empire humain",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Ésaïe l’avait écrit des siècles plus tôt. Les mauvais souvenirs n’y feront plus souffrir personne.",
+   "choices": [
+    {
+     "text": "À celle d’un pays pour Moïse",
+     "correct": false
+    },
+    {
+     "text": "À celle de nouveaux cieux et d’une nouvelle terre, en Ésaïe",
+     "correct": true
+    },
+    {
+     "text": "À celle d’un fils donné à Abraham",
+     "correct": false
+    },
+    {
+     "text": "À celle d’un trône pour David",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jean a vu en vision ce qu’Ésaïe avait annoncé. L’ancien monde avait disparu.",
+   "choices": [
+    {
+     "text": "La terre restait comme aujourd’hui",
+     "correct": false
+    },
+    {
+     "text": "La terre était réservée aux anges",
+     "correct": false
+    },
+    {
+     "text": "Le premier ciel et la première terre avaient disparu",
+     "correct": true
+    },
+    {
+     "text": "La mer couvrait toute la terre",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Même les bêtes sauvages seront paisibles. Un enfant n’aura plus rien à craindre.",
+   "choices": [
+    {
+     "text": "Le loup et l’agneau paîtront ensemble, sans tort ni dommage",
+     "correct": true
+    },
+    {
+     "text": "La paix régnera dans une seule ville",
+     "correct": false
+    },
+    {
+     "text": "Les hommes vivront en paix, mais pas les animaux",
+     "correct": false
+    },
+    {
+     "text": "Les guerres seront seulement moins nombreuses",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Dieu essuiera lui-même les larmes. Pensez à ceux que vous avez perdus, et à ce que cela voudra dire.",
+   "choices": [
+    {
+     "text": "Une vie plus longue, mais avec la mort à la fin",
+     "correct": false
+    },
+    {
+     "text": "Plus de maladie, de larmes, de deuil ni de mort",
+     "correct": true
+    },
+    {
+     "text": "Un repos sans aucun souvenir de Dieu",
+     "correct": false
+    },
+    {
+     "text": "Des richesses, mais encore des douleurs",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Ce sera une vie réelle, avec des maisons, des jardins et du travail qu’on aime.",
+   "choices": [
+    {
+     "text": "Ils flotteront sur les nuages sans rien faire",
+     "correct": false
+    },
+    {
+     "text": "Ils travailleront pour des maîtres étrangers",
+     "correct": false
+    },
+    {
+     "text": "Ils bâtiront des maisons, planteront des vignes et en jouiront",
+     "correct": true
+    },
+    {
+     "text": "Ils dormiront pour l’éternité",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jean voit la ville descendre du ciel, belle comme une mariée. Dieu y habitera avec son peuple.",
+   "choices": [
+    {
+     "text": "La nouvelle Babylone",
+     "correct": false
+    },
+    {
+     "text": "La nouvelle Athènes",
+     "correct": false
+    },
+    {
+     "text": "La nouvelle Jérusalem",
+     "correct": true
+    },
+    {
+     "text": "La nouvelle Rome",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le sabbat existait en Éden et il existera encore là-bas. Tous viendront adorer ensemble.",
+   "choices": [
+    {
+     "text": "Toute chair viendra se prosterner devant l’Éternel à chaque sabbat",
+     "correct": true
+    },
+    {
+     "text": "Seuls les Juifs l’observeront",
+     "correct": false
+    },
+    {
+     "text": "Chacun restera seul chez lui",
+     "correct": false
+    },
+    {
+     "text": "Le sabbat n’existera plus",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "18": [
+  {
+   "answer": "Ce sont presque ses dernières paroles sur terre. L’Église continue ce travail aujourd’hui.",
+   "choices": [
+    {
+     "text": "Prêcher aux seuls Juifs",
+     "correct": false
+    },
+    {
+     "text": "Faire des disciples de toutes les nations et les baptiser",
+     "correct": true
+    },
+    {
+     "text": "Prendre le pouvoir à Rome",
+     "correct": false
+    },
+    {
+     "text": "Rester à Jérusalem et y bâtir un temple",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Les auditeurs de Pierre demandaient quoi faire. Il leur donne deux pas à faire, se repentir et se faire baptiser.",
+   "choices": [
+    {
+     "text": "De retourner chez eux sans rien changer",
+     "correct": false
+    },
+    {
+     "text": "De se faire circoncire",
+     "correct": false
+    },
+    {
+     "text": "De se repentir et d’être baptisés",
+     "correct": true
+    },
+    {
+     "text": "D’offrir un agneau au temple",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "On descend dans l’eau comme on descend au tombeau, puis on en sort pour vivre autrement. Le baptême raconte l’histoire de Jésus.",
+   "choices": [
+    {
+     "text": "La mort et la résurrection de Jésus",
+     "correct": true
+    },
+    {
+     "text": "La naissance de Jésus à Bethléhem",
+     "correct": false
+    },
+    {
+     "text": "La sortie d’Égypte seulement",
+     "correct": false
+    },
+    {
+     "text": "Le repas du Seigneur",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Philippe et l’eunuque sont descendus tous les deux dans l’eau. Paul compare le baptême à un ensevelissement, et on n’ensevelit pas quelqu’un avec quelques gouttes.",
+   "choices": [
+    {
+     "text": "L’imposition des mains sans eau",
+     "correct": false
+    },
+    {
+     "text": "L’immersion, être plongé dans l’eau",
+     "correct": true
+    },
+    {
+     "text": "L’onction d’huile sur le front",
+     "correct": false
+    },
+    {
+     "text": "L’aspersion de quelques gouttes d’eau",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Il faut pouvoir croire et se repentir. Un bébé ne le peut pas encore, et nous attendons donc qu’il grandisse et qu’il choisisse.",
+   "choices": [
+    {
+     "text": "L’âge de quarante ans",
+     "correct": false
+    },
+    {
+     "text": "Le paiement d’une offrande",
+     "correct": false
+    },
+    {
+     "text": "La naissance dans une famille croyante",
+     "correct": false
+    },
+    {
+     "text": "La foi et la repentance",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Par le baptême, on s’engage devant Dieu et on entre dans la famille de l’Église.",
+   "choices": [
+    {
+     "text": "La garantie de ne plus jamais être tenté",
+     "correct": false
+    },
+    {
+     "text": "L’engagement d’une bonne conscience envers Dieu",
+     "correct": true
+    },
+    {
+     "text": "Une fête de famille",
+     "correct": false
+    },
+    {
+     "text": "Un simple lavage du corps",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Paul ne parle que d’un baptême, comme il n’y a qu’un Seigneur et qu’une foi.",
+   "choices": [
+    {
+     "text": "Trois",
+     "correct": false
+    },
+    {
+     "text": "Deux",
+     "correct": false
+    },
+    {
+     "text": "Sept",
+     "correct": false
+    },
+    {
+     "text": "Un seul",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "L’eau touche le corps, l’Esprit change le cœur. Nous avons besoin des deux.",
+   "choices": [
+    {
+     "text": "Le baptême du Saint-Esprit",
+     "correct": true
+    },
+    {
+     "text": "Un second baptême d’eau chaque année",
+     "correct": false
+    },
+    {
+     "text": "Un nouveau nom de famille",
+     "correct": false
+    },
+    {
+     "text": "Un pèlerinage à Jérusalem",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Le baptême est un départ. Les tentations reviendront, mais le péché n’est plus le maître.",
+   "choices": [
+    {
+     "text": "La même vie qu’avant",
+     "correct": false
+    },
+    {
+     "text": "Une vie où l’on n’a plus besoin de prier",
+     "correct": false
+    },
+    {
+     "text": "Une vie nouvelle, où le péché ne règne plus",
+     "correct": true
+    },
+    {
+     "text": "Une vie séparée de l’Église",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "19": [
+  {
+   "answer": "Les prémices sont les premiers fruits de la récolte. Dieu passe en premier, avant les autres dépenses.",
+   "choices": [
+    {
+     "text": "En les montrant pour être admirés",
+     "correct": false
+    },
+    {
+     "text": "En honorant l’Éternel avec les prémices de notre revenu",
+     "correct": true
+    },
+    {
+     "text": "En donnant à Dieu ce qui ne sert plus",
+     "correct": false
+    },
+    {
+     "text": "En gardant tout pour l’avenir",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "L’argent, l’or et les troupeaux sont à lui. Nous lui rendons une part de ce qu’il nous a donné.",
+   "choices": [
+    {
+     "text": "Parce que l’argent est mauvais en soi",
+     "correct": false
+    },
+    {
+     "text": "Parce que nous achetons ainsi notre salut",
+     "correct": false
+    },
+    {
+     "text": "Parce que Dieu est pauvre",
+     "correct": false
+    },
+    {
+     "text": "Parce que tout appartient à Dieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Au temps de la Bible, on la donnait sur les récoltes et les troupeaux. Aujourd’hui, on la calcule le plus souvent sur son revenu.",
+   "choices": [
+    {
+     "text": "Un don une fois dans la vie",
+     "correct": false
+    },
+    {
+     "text": "La dîme de tout ce que nous recevons",
+     "correct": true
+    },
+    {
+     "text": "Tous nos biens sans exception",
+     "correct": false
+    },
+    {
+     "text": "Le dixième des pauvres seulement",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Jacob fuyait et ne possédait presque rien. Il a fait cette promesse bien avant la loi de Moïse.",
+   "choices": [
+    {
+     "text": "Il bâtit un palais pour Dieu",
+     "correct": false
+    },
+    {
+     "text": "Il donna la moitié de ses biens à Ésaü",
+     "correct": false
+    },
+    {
+     "text": "Il vendit tous ses troupeaux",
+     "correct": false
+    },
+    {
+     "text": "Il promit à Dieu la dîme de tout ce qu’il recevrait",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Malachie emploie un mot dur. Garder la dîme, c’est prendre ce qui est à Dieu.",
+   "choices": [
+    {
+     "text": "D’aucune faute",
+     "correct": false
+    },
+    {
+     "text": "D’un simple oubli sans importance",
+     "correct": false
+    },
+    {
+     "text": "De désobéir à son roi",
+     "correct": false
+    },
+    {
+     "text": "De tromper Dieu",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Dieu demande qu’on lui fasse confiance et qu’on regarde ce qui arrive. La bénédiction ne se mesure pas toujours en argent.",
+   "choices": [
+    {
+     "text": "La célébrité parmi les hommes",
+     "correct": false
+    },
+    {
+     "text": "La bénédiction répandue en abondance",
+     "correct": true
+    },
+    {
+     "text": "L’absence de toute épreuve",
+     "correct": false
+    },
+    {
+     "text": "La vie éternelle en échange d’argent",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Les pharisiens comptaient jusqu’aux feuilles de menthe et oubliaient la justice. Jésus leur demande de garder les deux.",
+   "choices": [
+    {
+     "text": "En multipliant les pains au bord du lac",
+     "correct": false
+    },
+    {
+     "text": "En guérissant un aveugle à Jéricho",
+     "correct": false
+    },
+    {
+     "text": "En parlant à Nicodème pendant la nuit",
+     "correct": false
+    },
+    {
+     "text": "En reprenant les scribes et les pharisiens, qui négligeaient la justice",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Elle permet à des hommes et à des femmes de se consacrer entièrement à l’Évangile.",
+   "choices": [
+    {
+     "text": "À acheter des terres pour les riches",
+     "correct": false
+    },
+    {
+     "text": "À faire vivre ceux qui annoncent l’Évangile",
+     "correct": true
+    },
+    {
+     "text": "À payer les soldats du roi",
+     "correct": false
+    },
+    {
+     "text": "À récompenser les meilleurs donateurs",
+     "correct": false
+    }
+   ]
+  }
+ ],
+ "20": [
+  {
+   "answer": "On ne vient pas au culte les mains vides. L’offrande est une façon de dire merci à Dieu.",
+   "choices": [
+    {
+     "text": "Des offrandes",
+     "correct": true
+    },
+    {
+     "text": "Des armes",
+     "correct": false
+    },
+    {
+     "text": "Des plaintes",
+     "correct": false
+    },
+    {
+     "text": "Des idoles",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Chacun décide dans son cœur, sans pression. Dieu regarde la joie de celui qui donne.",
+   "choices": [
+    {
+     "text": "Par obligation et avec regret",
+     "correct": false
+    },
+    {
+     "text": "Avec joie, sans tristesse ni contrainte",
+     "correct": true
+    },
+    {
+     "text": "Pour recevoir davantage en retour",
+     "correct": false
+    },
+    {
+     "text": "Pour être vu des autres",
+     "correct": false
+    }
+   ]
+  },
+  {
+   "answer": "Pour construire le tabernacle, Dieu n’a voulu que des dons libres. Le peuple a tellement apporté qu’il a fallu l’arrêter.",
+   "choices": [
+    {
+     "text": "Par tirage au sort",
+     "correct": false
+    },
+    {
+     "text": "Sous la menace",
+     "correct": false
+    },
+    {
+     "text": "En empruntant aux nations",
+     "correct": false
+    },
+    {
+     "text": "De bon cœur",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Paul rapporte cette parole de Jésus aux anciens d’Éphèse. Celui qui a déjà aidé quelqu’un sait qu’elle est vraie.",
+   "choices": [
+    {
+     "text": "Il faut donner devant tout le monde",
+     "correct": false
+    },
+    {
+     "text": "Il faut donner seulement à ceux qui rendent",
+     "correct": false
+    },
+    {
+     "text": "Il vaut mieux recevoir que donner",
+     "correct": false
+    },
+    {
+     "text": "Il y a plus de bonheur à donner qu’à recevoir",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "On peut avoir beaucoup et rester vide. Jésus parlait à un homme qui se disputait pour un héritage.",
+   "choices": [
+    {
+     "text": "Les riches ne peuvent pas être sauvés",
+     "correct": false
+    },
+    {
+     "text": "L’abondance prouve la faveur de Dieu",
+     "correct": false
+    },
+    {
+     "text": "Il faut amasser pour ses vieux jours",
+     "correct": false
+    },
+    {
+     "text": "La vie d’un homme ne dépend pas de ses biens",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Le petit don d’une personne pauvre peut valoir beaucoup devant Dieu.",
+   "choices": [
+    {
+     "text": "Le nombre de témoins",
+     "correct": false
+    },
+    {
+     "text": "Le montant le plus élevé",
+     "correct": false
+    },
+    {
+     "text": "La beauté du billet ou de l’objet",
+     "correct": false
+    },
+    {
+     "text": "La bonne volonté, selon ce que l’on a",
+     "correct": true
+    }
+   ]
+  },
+  {
+   "answer": "Regardez à quoi va votre argent, et vous saurez ce que vous aimez.",
+   "choices": [
+    {
+     "text": "Là où sont nos amis",
+     "correct": false
+    },
+    {
+     "text": "Là où est notre maison",
+     "correct": false
+    },
+    {
+     "text": "Là où est notre trésor",
+     "correct": true
+    },
+    {
+     "text": "Là où est notre travail",
+     "correct": false
+    }
+   ]
+  }
+ ]
+}

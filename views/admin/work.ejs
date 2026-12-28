@@ -1,0 +1,22 @@
+<p><a href="/admin/reponses">Retour aux réponses</a></p>
+<h1><%= lesson.number ? `Leçon ${lesson.number}. ` : '' %><%= lesson.title %></h1>
+<% if (lesson.deleted_at) { %><p class="notice">Cette leçon est dans la corbeille.</p><% } %>
+<p><% if (linked) { %><a href="/admin/utilisateurs/<%= work.user_id %>"><%= work.first_name %> <%= work.last_name %></a><% } else { %><b><%= work.first_name %> <%= work.last_name %></b><% } %> <em class="tag <%= work.status %>"><%= STATUS[work.status] %></em> <% if (work.submitted_at) { %><span class="muted">Envoyée le <%= dateTime(work.submitted_at) %></span><% } %></p>
+<% if (work.status !== 'en_cours' && correction.graded) { %>
+<section class="score"><p class="score-n"><b><%= showMark(correction.mark) %></b> sur 10</p><div><h2>Note de l’élève</h2><p><%= correction.right %> bonne<%= correction.right > 1 ? 's' : '' %> réponse<%= correction.right > 1 ? 's' : '' %> sur <%= correction.graded %>.</p></div></section>
+<% } else if (work.status !== 'en_cours') { %><p class="notice">Cette leçon n’a pas de note : l’élève avait répondu par écrit, avant le choix multiple.</p><% } %>
+<div style="--accent:<%= lesson.accent %>">
+<% for (const q of lesson.questions) { %>
+  <section class="question review"><h2><span><%= q.position %></span><%= q.text %></h2>
+    <%- include('../partials/correction', { q, written: written[q.id], picked: chosen[q.id], mine: false }) %>
+    <details><summary>Voir les versets</summary><% for (const p of q.passages) { %><p class="passage"><b><%= p.ref %></b> <%= p.text %></p><% } %></details>
+  </section>
+<% } %>
+<% if (work.notes) { %><section class="question review"><h2>Notes de l’élève</h2><p class="answer pre"><%= work.notes %></p></section><% } %>
+</div>
+<% if (work.status === 'en_cours') { %><p class="notice">L’élève travaille encore sur cette leçon. La note sera donnée à l’envoi.</p><% } else { %>
+<form method="post" class="form panel">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="field"><label for="feedback">Un mot pour l’élève <small>(facultatif)</small></label><textarea id="feedback" name="feedback" rows="6" maxlength="5000"><%= work.feedback %></textarea></div>
+  <p class="actions"><button class="btn" name="action" value="validate">Envoyer ce mot</button><button class="btn ghost" name="action" value="return">Faire refaire la leçon</button></p>
+</form><% } %>

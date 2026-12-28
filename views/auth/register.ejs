@@ -1,0 +1,21 @@
+<div class="wrap page form-page">
+  <header class="page-head"><h1>Créer un compte</h1><p>Dites-nous qui vous êtes et où vous habitez. Déjà inscrit ? <a href="/connexion<%= next ? '?suite=' + encodeURIComponent(next) : '' %>">Connectez-vous</a>.</p></header>
+  <% if (Object.keys(errors).length) { %><p class="notice bad" role="alert">Il reste des erreurs. Regardez les champs en rouge.</p><% } %>
+  <form method="post" action="/inscription" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>"><input type="hidden" name="next" value="<%= next %>">
+    <%- include('../partials/profile-fields', { withEmail: true }) %>
+    <fieldset>
+      <legend>Votre mot de passe</legend>
+      <div class="grid">
+        <%- include('../partials/field', { name: 'password', label: 'Mot de passe', type: 'password', autocomplete: 'new-password', hint: `${settings.password_min} caractères au moins.` }) %>
+        <%- include('../partials/field', { name: 'password_confirm', label: 'Confirmer le mot de passe', type: 'password', autocomplete: 'new-password' }) %>
+      </div>
+    </fieldset>
+    <div class="field <%= errors.consent ? 'bad' : '' %>">
+      <label class="check"><input type="checkbox" name="consent" value="1" required <%= values.consent === '1' ? 'checked' : '' %>>
+      <span>J’accepte que l’église enregistre ces informations, dont ma confession religieuse, pour suivre mon étude. <a href="/confidentialite" target="_blank">En savoir plus</a></span></label>
+      <% if (errors.consent) { %><p class="err"><%= errors.consent %></p><% } %>
+    </div>
+    <p class="actions"><button class="btn">Créer mon compte</button></p>
+  </form>
+</div>

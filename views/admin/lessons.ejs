@@ -1,0 +1,26 @@
+<% const publish = can(user, 'lessons.publish'), edit = can(user, 'lessons.edit'), remove = can(user, 'lessons.delete'); const post = (path, label, name, fields = {}) => include('../partials/post', { action: path, label, name, fields: { ...fields, page: paged.page } }); %>
+<div class="row"><h1>Leçons</h1><div class="actions"><% if (remove) { %><a class="btn ghost" href="/admin/lecons/corbeille">Corbeille (<%= trashed %>)</a><% } %><% if (edit) { %><a class="btn" href="/admin/lecons/nouvelle">Ajouter une leçon</a><% } %></div></div>
+<% if (!lessons.length) { %><p class="empty">Aucune leçon. Ajoutez la première.</p><% } else { %>
+<div class="table"><table class="lesson-table">
+  <thead><tr><th>N°</th><th>Leçon</th><th>Questions</th><th>Envois</th><th>État</th><th>Actions</th></tr></thead>
+  <tbody><% for (const l of lessons) { const n = `la leçon ${l.number}`; %>
+    <tr>
+      <td><span class="disc" style="--accent:<%= l.accent %>"><%= l.number %></span></td>
+      <td class="main-cell"><img src="<%= thumb(l) %>" alt="" width="64" height="56" loading="lazy"><% if (edit) { %><a href="/admin/lecons/<%= l.id %>"><%= l.title %></a><% } else { %><b><%= l.title %></b><% } %></td>
+      <td data-label="Questions"><%= l.question_count %></td><td data-label="Envois"><%= l.sent %></td>
+      <td data-label="État"><span><em class="tag <%= l.published ? 'corrigee' : 'en_cours' %>"><%= l.published ? 'Publiée' : 'Masquée' %></em><% if (l.access !== 'auto') { %> <em class="tag envoyee"><%= ACCESS[l.access] %></em><% } %></span></td>
+      <td class="acts">
+        <% if (edit) { %><a href="/admin/lecons/<%= l.id %>" aria-label="Modifier <%= n %>">Modifier</a><% } %>
+        <a href="/lecons/<%= l.slug %>" aria-label="Voir <%= n %>">Voir</a>
+        <% if (publish) { %>
+        <%- post(`/admin/lecons/${l.id}/publication`, l.published ? 'Masquer' : 'Publier', `${l.published ? 'Masquer' : 'Publier'} ${n}`) %>
+        <%- post(`/admin/lecons/${l.id}/acces`, l.access === 'locked' ? 'Rouvrir' : 'Fermer', `${l.access === 'locked' ? 'Rouvrir' : 'Fermer à tous'} ${n}`, { access: l.access === 'locked' ? 'auto' : 'locked' }) %>
+        <%- post(`/admin/lecons/${l.id}/deplacer`, 'Monter', `Monter ${n}`, { sens: 'haut' }) %>
+        <%- post(`/admin/lecons/${l.id}/deplacer`, 'Descendre', `Descendre ${n}`, { sens: 'bas' }) %>
+        <% } %>
+        <% if (remove) { %><a class="red" href="/admin/lecons/<%= l.id %>/supprimer" aria-label="Supprimer <%= n %>">Supprimer</a><% } %>
+      </td>
+    </tr><% } %>
+  </tbody></table></div>
+<%- include('../partials/pager', { paged, query: {} }) %>
+<% } %>

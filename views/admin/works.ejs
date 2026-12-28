@@ -1,0 +1,7 @@
+<h1>Réponses des élèves</h1>
+<nav class="tabs" aria-label="État"><% for (const [key, label] of [['corrigee', 'Envoyées'], ['en_cours', 'En cours']]) { %><a href="?statut=<%= key %>" <% if (status === key) { %>aria-current="page"<% } %>><%= label %></a><% } %></nav>
+<% if (!works.length) { %><p class="empty"><%= status === 'corrigee' ? 'Aucune leçon envoyée pour le moment.' : 'Aucune leçon en cours.' %></p><% } else { %>
+<div class="table"><table><thead><tr><th>Élève</th><th>Leçon</th><% if (status !== 'en_cours') { %><th>Note</th><% } %><th><%= status === 'en_cours' ? 'Dernière modification' : 'Envoyée le' %></th></tr></thead>
+<tbody><% for (const w of works) { %><tr><td class="head-cell"><a href="/admin/reponses/<%= w.id %>"><%= w.first_name %> <%= w.last_name %></a></td><td data-label="Leçon"><%= w.number ? `${w.number}. ` : '' %><%= w.title %></td><% if (status !== 'en_cours') { %><td data-label="Note"><%- include('../partials/mark', { work: w }) %></td><% } %><td data-label="<%= status === 'en_cours' ? 'Modifiée' : 'Envoyée' %>"><%= dateTime(status === 'en_cours' ? w.updated_at : w.submitted_at) %></td></tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: { statut: status } }) %>
+<% } %>

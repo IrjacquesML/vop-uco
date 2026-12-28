@@ -1,0 +1,28 @@
+<div class="wrap page">
+  <header class="page-head"><h1>Bonjour <%= user.first_name %></h1>
+    <p><%= sent ? `Déjà ${sent} leçon${sent > 1 ? 's' : ''} sur ${lessons.length}.` : `${lessons.length} leçons vous attendent. Voici la première.` %></p></header>
+  <% if (current) { %>
+  <a class="resume" href="/lecons/<%= current.slug %>" style="--accent:<%= current.accent %>">
+    <img src="<%= thumb(current) %>" alt="" width="1134" height="990">
+    <span><small>Leçon <%= current.number %></small><strong><%= current.title %></strong>
+    <span class="btn light"><%= current.status ? 'Reprendre la leçon' : 'Commencer la leçon' %></span></span>
+  </a>
+  <% } %>
+  <% if (total) { %>
+  <section class="score">
+    <p class="score-n"><b><%= showMark(total.average) %></b> sur 10</p>
+    <div><h2>Votre moyenne</h2><p><%= showMark(total.points) %> point<%= total.points >= 2 ? 's' : '' %> sur <%= total.out %>. Chaque leçon vaut 10 points.</p></div>
+  </section>
+  <% } %>
+  <h2>Toutes les leçons</h2>
+  <% if (lessons.some((l) => l.blocker && !l.closed)) { %><p>Une leçon s’ouvre quand la précédente est envoyée.</p><% } %>
+  <ol class="track">
+    <% for (const l of lessons) { %>
+    <li <% if (l.blocker) { %>class="closed"<% } %> style="--accent:<%= l.accent %>"><a href="/lecons/<%= l.slug %>">
+      <span class="disc <%= l.status || '' %>"><%= l.number %></span>
+      <span class="track-title"><%= l.title %></span>
+      <span class="track-state"><% if (l.status) { %><%- include('../partials/mark', { work: l }) %><%= l.status === 'en_cours' ? `${l.answered} réponse${l.answered > 1 ? 's' : ''} sur ${l.question_count}` : '' %> <em class="tag <%= l.status %>"><%= l.status === 'en_cours' && l.feedback ? 'À compléter' : STATUS[l.status] %></em><% } else if (l.closed) { %><%- include('../partials/lock') %>Fermée pour le moment<% } else if (l.blocker) { %><%- include('../partials/lock') %>S’ouvre après la leçon <%= l.previous %><% } else { %>À commencer<% } %></span>
+    </a></li>
+    <% } %>
+  </ol>
+</div>

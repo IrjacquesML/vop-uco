@@ -1,0 +1,38 @@
+<p><a href="/admin/pages">Retour aux pages</a></p>
+<h1><%= title %></h1>
+<% if (Object.keys(errors).length) { %><p class="notice bad" role="alert">La page n’est pas enregistrée. Regardez les champs en rouge.</p><% } %>
+<form method="post" action="/admin/pages<%= page ? `/${page.id}` : '' %>" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <fieldset class="panel"><legend>Contenu</legend>
+    <div class="grid">
+      <%- include('../partials/field', { name: 'title', label: 'Titre', values, errors, maxlength: 160, wide: Boolean(page?.fixed) }) %>
+      <% if (!page?.fixed) { %><%- include('../partials/field', { name: 'slug', label: 'Adresse de la page', values, errors, required: false, maxlength: 120, hint: 'Laissez vide pour la tirer du titre. Exemple : nos-horaires.' }) %><% } %>
+      <div class="field wide <%= errors.body ? 'bad' : '' %>"><label for="body">Texte</label><textarea id="body" name="body" rows="18" class="long" required maxlength="100000" <% if (errors.body) { %>aria-invalid="true"<% } %>><%= values.body %></textarea><% if (errors.body) { %><p class="err"><%= errors.body %></p><% } %></div>
+    </div>
+    <details><summary>Comment mettre en forme</summary>
+      <ul>
+        <li><code>## Titre</code> pour un titre, <code>### Titre</code> pour un titre plus petit</li>
+        <li><code>**gras**</code> et <code>*italique*</code></li>
+        <li><code>- élément</code> au début de chaque ligne pour une liste</li>
+        <li><code>&gt; texte</code> pour une citation</li>
+        <li><code>[texte du lien](/lecons)</code> pour un lien</li>
+        <li>Pour une image, copiez le texte donné par la médiathèque</li>
+        <li>Une ligne vide sépare deux paragraphes</li>
+        <% if (page?.slug === 'accueil') { %><li><code>---</code> sépare les trois parties de l’accueil : le texte du haut, la bande bleue, l’invitation à s’inscrire</li><% } %>
+      </ul>
+    </details>
+  </fieldset>
+  <fieldset class="panel"><legend>Moteurs de recherche</legend>
+    <div class="grid">
+      <%- include('../partials/field', { name: 'seo_title', label: 'Titre dans les résultats', values, errors, required: false, maxlength: 160, wide: true }) %>
+      <%- include('../partials/field', { name: 'seo_description', label: 'Description dans les résultats', values, errors, required: false, maxlength: 300, wide: true }) %>
+    </div>
+    <label class="check"><input type="checkbox" name="noindex" value="1" <%= values.noindex ? 'checked' : '' %>><span>Ne pas montrer cette page dans les moteurs de recherche</span></label>
+  </fieldset>
+  <%- include('../partials/field', { name: 'note', label: 'Ce que vous avez changé', values, errors, required: false, maxlength: 200 }) %>
+  <p class="actions">
+    <button class="btn <%= can(user, 'pages.publish') ? 'ghost' : '' %>" name="action" value="draft">Enregistrer le brouillon</button>
+    <% if (can(user, 'pages.publish')) { %><button class="btn" name="action" value="publish">Enregistrer et publier</button><% } %>
+    <% if (page) { %><a href="/admin/pages/<%= page.id %>/versions">Aperçu et versions</a><% } %>
+  </p>
+</form>

@@ -1,0 +1,31 @@
+<div style="--accent:<%= lesson.accent %>">
+  <div class="wrap intro">
+    <div class="intro-text">
+      <p class="lesson-num">Leçon <%= lesson.number %></p>
+      <h1><%= lesson.title %></h1>
+      <% if (lesson.key_verse) { %>
+      <blockquote class="verse"><p><%= lesson.key_verse %></p><cite><%= lesson.key_verse_ref %></cite></blockquote>
+      <% } %>
+      <div class="gate">
+        <% if (lesson.blocker) { %>
+        <h2 class="gate-lock"><%- include('partials/lock') %>Cette leçon est verrouillée</h2>
+        <p><% if (lesson.closed) { %>Elle est fermée pour le moment.<% } else { %>Elle vient après la leçon <%= lesson.previous %>. Créez un compte et commencez par la leçon <%= first.number %>, « <%= first.title %> ».<% } %></p>
+        <% } else { %>
+        <h2>Créez un compte pour étudier cette leçon</h2>
+        <p>Avec un compte, vous lisez les versets, vous répondez aux questions et vous pouvez garder le dépliant en PDF.</p>
+        <% } %>
+        <p class="actions">
+          <% if (settings.registrations_open) { %><a class="btn" href="/inscription?suite=<%= encodeURIComponent('/lecons/' + first.slug) %>">Créer mon compte</a><% } %>
+          <a class="btn ghost" href="/connexion?suite=<%= encodeURIComponent('/lecons/' + lesson.slug) %>">J’ai déjà un compte</a>
+        </p>
+      </div>
+    </div>
+    <img <% if (lesson.blocker) { %>class="dim"<% } %> src="<%= img(lesson) %>" alt="" width="1134" height="990">
+  </div>
+  <% if (questions.length) { %>
+  <section class="wrap page">
+    <h2>Les questions de cette leçon</h2>
+    <ol class="q-list"><% for (const q of questions) { %><li><%= q.text %></li><% } %></ol>
+  </section>
+  <% } else { %><div class="page"></div><% } %>
+</div>

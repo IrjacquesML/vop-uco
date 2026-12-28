@@ -1,0 +1,17 @@
+<div class="confirm panel">
+  <h1><%= heading %></h1><p><%= detail %></p>
+  <% if (error) { %><p class="notice bad" role="alert"><%= error %></p><% } %>
+  <form method="post" action="<%= action %>" class="form"><input type="hidden" name="_csrf" value="<%= csrf %>">
+    <% for (const f of fields) { %>
+    <% if (f.checks) { %>
+    <fieldset class="checks"><legend><%= f.label %></legend><% for (const [k, label] of Object.entries(f.checks)) { %><label class="check"><input type="checkbox" name="o:<%= k %>" value="1" <%= values[`o:${k}`] === '1' ? 'checked' : '' %>><span><%= label %></span></label><% } %></fieldset>
+    <% } else { %>
+    <div class="field"><label for="f-<%= f.name %>"><%= f.label %></label>
+      <% if (f.options) { %><select id="f-<%= f.name %>" name="<%= f.name %>" required><option value="">Choisir…</option><% for (const [k, label] of Object.entries(f.options)) { %><option value="<%= k %>" <%= String(values[f.name] ?? '') === k ? 'selected' : '' %>><%= label %></option><% } %></select>
+      <% } else { %><input id="f-<%= f.name %>" name="<%= f.name %>" type="<%= f.type || 'text' %>" required maxlength="<%= f.maxlength || 200 %>" value="<%= values[f.name] ?? '' %>" autocomplete="off"><% } %>
+      <% if (f.hint) { %><p class="hint"><%= f.hint %></p><% } %></div>
+    <% } } %>
+    <% if (strong) { %><%- include('../partials/password', { error: null }) %><% } %>
+    <p class="actions"><button class="btn <%= danger ? 'danger' : '' %>"><%= button %></button><a class="btn ghost" href="<%= back %>">Annuler</a></p>
+  </form>
+</div>

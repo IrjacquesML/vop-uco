@@ -1,0 +1,19 @@
+<h1>Rapports</h1>
+<p class="muted">Un document PDF prêt à imprimer ou à présenter, avec les chiffres du cours, des graphiques et des tableaux.</p>
+<% if (error) { %><p class="notice bad" role="alert"><%= error %></p><% } %>
+<form method="get" action="/admin/rapports/pdf" class="form" id="report">
+  <fieldset class="panel"><legend>Période</legend>
+    <div class="field"><label for="periode">Durée</label><select id="periode" name="periode"><% for (const [k, label] of Object.entries(PERIODS)) { %><option value="<%= k %>" <%= values.periode === k ? 'selected' : '' %>><%= label %></option><% } %></select></div>
+    <div class="grid" id="dates">
+      <div class="field"><label for="du">Du</label><input id="du" type="date" name="du" min="2000-01-01" max="<%= today %>" value="<%= values.du %>"></div>
+      <div class="field"><label for="au">Au</label><input id="au" type="date" name="au" min="2000-01-01" max="<%= today %>" value="<%= values.au %>"></div>
+    </div>
+  </fieldset>
+  <fieldset class="panel checks"><legend>Contenu</legend>
+    <p>La couverture, les chiffres essentiels et le graphique des envois sont toujours présents.</p>
+    <% for (const [k, s] of Object.entries(available)) { %><label class="check"><input type="checkbox" name="s:<%= k %>" value="1" <%= values.sections.includes(k) ? 'checked' : '' %>><span><%= s.label %><small class="muted"><%= s.hint %></small></span></label><% } %>
+    <% if (closed) { %><p class="hint">D’autres parties existent, mais votre rôle n’y donne pas accès.</p><% } %>
+  </fieldset>
+  <% if (available.eleves) { %><p class="muted">La liste des élèves contient des noms et des numéros de téléphone. Décochez-la si le rapport doit circuler.</p><% } %>
+  <p class="actions"><button class="btn">Créer le rapport PDF</button></p>
+</form>

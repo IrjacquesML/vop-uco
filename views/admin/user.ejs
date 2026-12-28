@@ -1,0 +1,38 @@
+<p><a href="/admin/utilisateurs">Retour aux utilisateurs</a></p>
+<h1><%= person.first_name %> <%= person.last_name %></h1>
+<% if (temporaryPassword) { %><p class="notice good" role="status">Nouveau mot de passe : <code><%= temporaryPassword %></code><br>Notez-le maintenant et transmettez-le à cette personne : il ne sera plus affiché. Elle pourra le changer dans son profil.</p><% } %>
+<div class="two">
+  <section class="panel"><h2>Informations</h2>
+    <dl class="info">
+      <dt>E-mail</dt><dd><%= person.email %></dd>
+      <dt>Téléphone</dt><dd><%= person.phone || '—' %></dd>
+      <dt>Confession</dt><dd><%= person.confession || '—' %><%= person.confession_other ? ` : ${person.confession_other}` : '' %></dd>
+      <dt>Adresse</dt><dd><% const street = [person.street, person.house_number && `n° ${person.house_number}`].filter(Boolean).join(', '); const lines = [street, person.quarter, person.commune, person.city, person.province, person.country].filter(Boolean); if (!lines.length) { %>—<% } for (const l of lines) { %><%= l %><br><% } %><% if (person.landmark) { %><span class="muted">Repère : <%= person.landmark %></span><% } %></dd>
+      <dt>Rôle</dt><dd><%= person.role === 'super' ? 'Super administrateur' : person.role === 'admin' ? `Administrateur : ${person.role_name ?? 'sans rôle'}` : 'Élève' %></dd>
+      <dt>État</dt><dd><%- include('../partials/state', { person }) %><% if (person.active && person.suspended_until > new Date()) { %> jusqu’au <%= dateTime(person.suspended_until) %><% } %><% if (person.status_reason) { %><br><span class="muted"><%= person.status_reason %></span><% } %></dd>
+      <dt>Sessions ouvertes</dt><dd><%= sessions %></dd>
+      <dt>Inscription</dt><dd><%= date(person.created_at) %></dd>
+      <dt>Dernière connexion</dt><dd><%= dateTime(person.last_login_at) %></dd>
+    </dl>
+  </section>
+  <% if (works) { %><section class="panel"><h2>Leçons étudiées</h2>
+    <% if (total) { %><p>Moyenne : <b class="mark"><%= showMark(total.average) %>/10</b>, soit <%= showMark(total.points) %> point<%= total.points >= 2 ? 's' : '' %> sur <%= total.out %>.</p><% } %>
+    <% if (!works.length) { %><p class="muted">Aucune leçon commencée.</p><% } else { %>
+    <ul class="lines"><% for (const w of works) { %><li><a href="/admin/reponses/<%= w.id %>"><%= w.number ? `${w.number}. ` : '' %><%= w.title %></a><span><%- include('../partials/mark', { work: w }) %> <em class="tag <%= w.status %>"><%= STATUS[w.status] %></em></span></li><% } %></ul><% } %>
+  </section><% } %>
+</div>
+<% const self = person.id === user.id, blocked = !person.active || person.suspended_until > new Date(), base = `/admin/utilisateurs/${person.id}`; const actions = [];
+  if (can(user, 'users.edit')) actions.push(['a', 'modifier', 'Modifier les informations']);
+  if (!self && person.role === 'user' && can(user, 'users.impersonate')) actions.push(['a', 'voir', 'Voir le site en tant que cette personne']);
+  if (!self && can(user, 'users.access')) {
+    actions.push(['a', 'mot-de-passe', 'Donner un nouveau mot de passe']);
+    if (sessions) actions.push(['form', 'sessions', 'Fermer ses sessions']);
+    actions.push(blocked ? ['form', 'reactiver', 'Lever la suspension'] : ['a', 'suspendre', 'Suspendre ou bannir']);
+  }
+  if (user.role === 'super') actions.push(['a', 'role', 'Changer le niveau']);
+  if (!self && can(user, 'users.delete')) actions.push(['a', 'supprimer', 'Supprimer le compte']);
+  if (actions.length) { %>
+<section class="panel"><h2>Gérer le compte</h2><div class="actions">
+  <% for (const [kind, path, label] of actions) { if (kind === 'form') { %><%- include('../partials/post', { action: `${base}/${path}`, label, cls: 'btn ghost' }) %><% } else { %><a class="btn <%= path === 'supprimer' ? 'danger' : 'ghost' %>" href="<%= base %>/<%= path %>"><%= label %></a><% } } %>
+</div></section>
+<% } %>

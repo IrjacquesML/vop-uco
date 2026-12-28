@@ -1,0 +1,2 @@
+<%# Bouton qui envoie un formulaire : action, label, name (texte lu à la place du libellé), fields, cls %>
+<form method="post" action="<%= action %>"><input type="hidden" name="_csrf" value="<%= csrf %>"><% for (const [k, v] of Object.entries(locals.fields || {})) { %><input type="hidden" name="<%= k %>" value="<%= v %>"><% } %><button class="<%= locals.cls || 'link' %>" <% if (locals.name) { %>aria-label="<%= name %>"<% } %>><%= label %></button></form>

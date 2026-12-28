@@ -1,0 +1,10 @@
+<p><a href="/admin/pages/<%= page.id %>">Retour à la page</a></p>
+<h1>Versions de « <%= versions[0].title %> »</h1>
+<div class="table"><table>
+  <thead><tr><th>Version</th><th>Changement</th><th>Auteur</th><th>Date</th><th>Actions</th></tr></thead>
+  <tbody><% for (const v of versions) { %><tr>
+    <td class="head-cell"><b><%= v.number %></b> <% if (v.id === page.live_version_id) { %><em class="tag corrigee">En ligne</em><% } %></td>
+    <td data-label="Changement"><%= v.note || '—' %></td><td data-label="Auteur"><%= v.first_name ? `${v.first_name} ${v.last_name}` : '—' %></td><td data-label="Date"><%= dateTime(v.created_at) %></td>
+    <td class="acts"><a href="/admin/pages/<%= page.id %>/versions/<%= v.number %>" aria-label="Aperçu de la version <%= v.number %>">Aperçu</a><% if (v.id !== page.live_version_id && can(user, 'pages.publish')) { %><%- include('../partials/post', { action: `/admin/pages/${page.id}/versions/${v.number}/restaurer`, label: 'Mettre en ligne', name: `Mettre en ligne la version ${v.number}` }) %><% } %></td>
+  </tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: {} }) %>

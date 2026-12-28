@@ -1,0 +1,12 @@
+<div class="row"><h1>Clés d’accès</h1><a class="btn" href="/admin/cles/nouvelle">Créer une clé</a></div>
+<p class="muted">Un autre service lit le site avec l’en-tête <code>Authorization: Bearer …</code> sur <code>/api/v1/lecons</code> et <code>/api/v1/statistiques</code>.</p>
+<% if (!keys.length) { %><p class="empty">Aucune clé.</p><% } else { %>
+<div class="table"><table>
+  <thead><tr><th>Service</th><th>Clé</th><th>Droits</th><th>Utilisée le</th><th>État</th><th>Actions</th></tr></thead>
+  <tbody><% for (const k of keys) { %><tr>
+    <td class="head-cell"><b><%= k.name %></b></td><td data-label="Clé">dw_…<%= k.hint %></td><td data-label="Droits"><%= k.scopes.split(',').map((s) => SCOPES[s] ?? s).join(', ') %></td>
+    <td data-label="Utilisée"><%= dateTime(k.last_used_at) %></td><td data-label="État"><span><em class="tag <%= k.revoked_at ? 'en_cours' : 'corrigee' %>"><%= k.revoked_at ? 'Révoquée' : 'Active' %></em><% if (k.old_until > new Date()) { %><br>Ancienne clé acceptée jusqu’au <%= dateTime(k.old_until) %><% } %></span></td>
+    <td class="acts"><% if (!k.revoked_at) { %><a href="/admin/cles/<%= k.id %>/renouveler" aria-label="Renouveler <%= k.name %>">Renouveler</a><a class="red" href="/admin/cles/<%= k.id %>/revoquer" aria-label="Révoquer <%= k.name %>">Révoquer</a><% } %></td>
+  </tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: {} }) %>
+<% } %>

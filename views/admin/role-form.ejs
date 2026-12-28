@@ -1,0 +1,16 @@
+<p><a href="/admin/roles">Retour aux rôles</a></p>
+<h1><%= title %></h1>
+<% if (error) { %><p class="notice bad" role="alert"><%= error %></p><% } %>
+<form method="post" action="/admin/roles<%= role.id ? `/${role.id}` : '' %>" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="panel grid">
+    <%- include('../partials/field', { name: 'name', label: 'Nom du rôle', values: role, errors: {}, maxlength: 80 }) %>
+    <%- include('../partials/field', { name: 'description', label: 'Description', values: role, errors: {}, required: false, maxlength: 300 }) %>
+  </div>
+  <% for (const [group, list] of Object.entries(PERMISSIONS)) { %>
+  <fieldset class="panel checks"><legend><%= group %></legend><% for (const [key, label] of Object.entries(list)) { %><label class="check"><input type="checkbox" name="p:<%= key %>" value="1" <%= role.permissions.includes(key) ? 'checked' : '' %>><span><%= label %></span></label><% } %></fieldset>
+  <% } %>
+  <p class="muted">Les changements s’appliquent tout de suite aux personnes qui portent ce rôle.</p>
+  <%- include('../partials/password', { error: null }) %>
+  <p class="actions"><button class="btn">Enregistrer le rôle</button><% if (role.id) { %><a class="btn danger" href="/admin/roles/<%= role.id %>/supprimer">Supprimer le rôle</a><% } %></p>
+</form>

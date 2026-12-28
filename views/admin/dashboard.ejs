@@ -1,0 +1,26 @@
+<div class="row"><h1>Tableau de bord</h1><a class="btn ghost" href="/admin/rapports">Créer un rapport PDF</a></div>
+<dl class="stats">
+  <div><dt>Élèves inscrits</dt><dd><%= stats.users %></dd><p><%= stats.new_users %> ces 30 derniers jours</p></div>
+  <div><dt>Leçons publiées</dt><dd><%= stats.published %></dd><p>sur <%= stats.lessons %> au total</p></div>
+  <div><dt>Leçons en cours</dt><dd><%= stats.ongoing %></dd><% if (pending) { %><p><a href="/admin/reponses?statut=en_cours">Voir les brouillons</a></p><% } %></div>
+  <div><dt>Leçons envoyées</dt><dd><%= stats.reviewed %></dd><% if (pending) { %><p><a href="/admin/reponses?statut=corrigee">Voir les résultats</a></p><% } %></div>
+</dl>
+<% if (user.role === 'admin' && !user.permissions.size) { %><p class="notice">Votre compte n’a pas encore de permission. Demandez au super administrateur d’en ajouter à votre rôle.</p><% } %>
+<div class="two">
+  <% if (pending) { %>
+  <section class="panel"><h2>Dernières leçons envoyées</h2>
+    <% if (!pending.length) { %><p class="muted">Les leçons envoyées par les élèves apparaîtront ici.</p><% } else { %>
+    <ul class="lines"><% for (const w of pending) { %><li><a href="/admin/reponses/<%= w.id %>"><%= w.first_name %> <%= w.last_name %></a><span><%= w.number ? `Leçon ${w.number}` : w.title %>, <%= date(w.submitted_at) %> <%- include('../partials/mark', { work: w }) %></span></li><% } %></ul><% } %>
+  </section>
+  <% } %>
+  <% if (recent) { %>
+  <section class="panel"><h2>Dernières inscriptions</h2>
+    <% if (!recent.length) { %><p class="muted">Personne n’est encore inscrit.</p><% } else { %>
+    <ul class="lines"><% for (const u of recent) { %><li><a href="/admin/utilisateurs/<%= u.id %>"><%= u.first_name %> <%= u.last_name %></a><span><%= [u.city, date(u.created_at)].filter(Boolean).join(', ') %></span></li><% } %></ul><% } %>
+  </section>
+  <section class="panel"><h2>Confessions religieuses</h2>
+    <% if (!confessions.length) { %><p class="muted">La répartition apparaîtra avec les premières inscriptions.</p><% } else { %>
+    <ul class="lines"><% for (const c of confessions) { %><li><a href="/admin/utilisateurs?confession=<%= encodeURIComponent(c.label) %>"><%= c.label || 'Non précisée' %></a><span><%= c.n %> (<%= Math.round(c.n / stats.users * 100) %> %)</span></li><% } %></ul><% } %>
+  </section>
+  <% } %>
+</div>

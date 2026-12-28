@@ -1,0 +1,16 @@
+<h1>Paramètres</h1>
+<% if (error) { %><p class="notice bad" role="alert"><%= error %></p><% } %>
+<form method="post" class="form">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <% for (const [group, list] of Object.entries(SETTINGS)) { %>
+  <fieldset class="panel"><legend><%= group %></legend>
+    <% for (const [name, s] of Object.entries(list)) { %>
+    <% if (s.type === 'bool') { %><label class="check"><input type="checkbox" name="<%= name %>" value="1" <%= values[name] ? 'checked' : '' %>><span><%= s.label %><% if (s.hint) { %> <small class="muted"><%= s.hint %></small><% } %></span></label>
+    <% } else { %>
+    <div class="field setting <%= errors[name] ? 'bad' : '' %>"><label for="s-<%= name %>"><%= s.label %></label><input id="s-<%= name %>" name="<%= name %>" <% if (s.type === 'int') { %>type="number" min="<%= s.min %>" max="<%= s.max %>" class="short"<% } else { %>maxlength="<%= s.max %>"<% } %> required value="<%= values[name] %>" <% if (errors[name]) { %>aria-invalid="true"<% } %>><% if (errors[name] || s.hint) { %><p class="<%= errors[name] ? 'err' : 'hint' %>"><%= errors[name] ?? s.hint %></p><% } %></div>
+    <% } } %>
+  </fieldset>
+  <% } %>
+  <%- include('../partials/password', { error: null }) %>
+  <p class="actions"><button class="btn">Enregistrer les paramètres</button></p>
+</form>

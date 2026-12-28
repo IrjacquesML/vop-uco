@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title><%= title ? `${title} | La Voix de l’Espérance` : 'La Voix de l’Espérance | Cours biblique adventiste' %></title>
+  <% if (description) { %><meta name="description" content="<%= description %>"><% } %>
+  <% if (noindex || preview || area === 'admin') { %><meta name="robots" content="noindex"><% } %>
+  <meta name="theme-color" content="#14305c">
+  <link rel="icon" href="/img/logo.png">
+  <link rel="preload" href="/fonts/noto-serif-700.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="/fonts/noto-sans-400.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="/css/site.css">
+</head>
+<body class="area-<%= area %>">
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <% if (preview) { %>
+  <div class="viewing"><p>Aperçu de la version <%= preview.number %>, <%= preview.live ? 'en ligne actuellement' : 'qui n’est pas en ligne' %>.</p><a class="btn light small" href="/admin/pages/<%= preview.page.id %>">Retour à l’édition</a></div>
+  <% } %>
+  <% if (settings.maintenance && isStaff(actor)) { %><div class="viewing"><p>Le site est en maintenance. Les élèves et les visiteurs ne le voient pas.</p></div><% } %>
+  <%# Reste en haut de l’écran pendant le défilement. %>
+  <div class="head">
+  <% if (viewing) { %>
+  <form class="viewing" method="post" action="/voir-en-tant-que/arreter" role="status">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <p>Vous voyez le site en tant que <b><%= user.first_name %> <%= user.last_name %></b>, sans rien pouvoir modifier. Fin <%= dateTime(viewing.until) %>.</p>
+    <button class="btn light small">Quitter cette vue</button>
+  </form>
+  <% } %>
+  <div class="week" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+  <header class="top">
+    <div class="wrap top-in">
+      <a class="brand" href="/">
+        <img src="/img/logo.png" alt="" width="58" height="53">
+        <span><b>Église adventiste du 7<sup>ème</sup> jour</b><small>Union du Congo Ouest</small></span>
+      </a>
+      <%# Lien vers #nav : le menu s’ouvre aussi sans JavaScript (CSS :target). site.js en fait un vrai bouton. %>
+      <a class="menu" href="#nav"><i aria-hidden="true"></i><span>Menu</span></a>
+      <nav id="nav" aria-label="Navigation principale">
+        <% const link = (href, label, on) => { %><a href="<%= href %>" <% if (on) { %>aria-current="page"<% } %>><%= label %></a><% } %>
+        <% for (const m of menus.main) link(m.url, m.label, m.url !== '/' && path.startsWith(m.url)) %>
+        <% const adminLinks = () => {
+          const groups = [
+            ['', [['/admin', 'Tableau de bord', 'staff'], ['/admin/rapports', 'Rapports', 'staff']]],
+            ['Contenu', [['/admin/lecons', 'Leçons', 'lessons.edit', 'lessons.publish', 'lessons.delete'], ['/admin/pages', 'Pages', 'pages.edit'], ['/admin/menus', 'Menus', 'menus.edit'], ['/admin/medias', 'Médiathèque', 'media.manage']]],
+            ['Personnes', [['/admin/reponses', 'Réponses des élèves', 'works.manage'], ['/admin/utilisateurs', 'Utilisateurs', 'users.view'], ['/admin/administrateurs', 'Administrateurs', 'super'], ['/admin/roles', 'Rôles', 'super']]],
+            ['Site', [['/admin/coordonnees', 'Coordonnées', 'settings.contact'], ['/admin/parametres', 'Paramètres', 'super'], ['/admin/cles', 'Clés d’accès', 'super'], ['/admin/webhooks', 'Webhooks', 'super'], ['/admin/journal', 'Journal', 'audit.view']]],
+          ];
+          for (const [name, links] of groups) {
+            const open = links.filter(([, , ...needs]) => needs.some((p) => can(user, p)));
+            if (!open.length) continue;
+            if (name) { %><b class="side-group"><%= name %></b><% }
+            for (const [href, label] of open) link(href, label, href === '/admin' ? path === '/admin' || path === '/admin/' : path.startsWith(href));
+          }
+        }; %>
+        <% if (locals.user) { %>
+          <% link('/mon-parcours', 'Mon parcours', path === '/mon-parcours') %>
+          <% link('/profil', 'Mon profil', path.startsWith('/profil')) %>
+          <% if (isStaff(user)) { %>
+            <a class="nav-admin" href="/admin" <% if (area === 'admin') { %>aria-current="page"<% } %>>Administration</a>
+            <div class="nav-sub"><p>Administration</p><% adminLinks() %></div>
+          <% } %>
+          <% if (!viewing) { %><form method="post" action="/deconnexion"><input type="hidden" name="_csrf" value="<%= csrf %>"><button class="btn ghost small">Se déconnecter</button></form><% } %>
+        <% } else { %>
+          <% link('/connexion', 'Se connecter', path === '/connexion') %>
+          <% if (settings.registrations_open) { %><a class="btn small" href="/inscription">Créer un compte</a><% } %>
+        <% } %>
+      </nav>
+    </div>
+  </header>
+  </div>
+
+  <% if (area === 'admin') { %>
+  <div class="wrap admin-shell">
+    <nav class="side" aria-label="Administration">
+      <% adminLinks() %>
+    </nav>
+    <main id="contenu" class="admin-main">
+      <% if (flash) { %><p class="notice good" role="status"><%= flash %></p><% } %>
+      <%- body %>
+    </main>
+  </div>
+  <% } else { %>
+  <main id="contenu">
+    <% if (flash) { %><div class="wrap"><p class="notice good" role="status"><%= flash %></p></div><% } %>
+    <%- body %>
+  </main>
+  <% } %>
+
+  <footer class="foot">
+    <div class="wrap foot-in">
+      <div>
+        <p class="foot-name">La Voix de l’Espérance</p>
+        <p>Cours biblique par correspondance mondiale<br>Série « Réponses de Dieu aux questions de l’homme »</p>
+      </div>
+      <% if (contact.church_name || contact.contact_address || contact.contact_phone || contact.contact_email) { %>
+      <address>
+        <% if (contact.church_name) { %><b><%= contact.church_name %></b><br><% } %>
+        <% if (contact.contact_address) { %><%= contact.contact_address %><br><% } %>
+        <% if (contact.contact_phone) { %><a href="tel:<%= contact.contact_phone.replace(/[^+\d]/g, '') %>"><%= contact.contact_phone %></a><br><% } %>
+        <% if (contact.contact_email) { %><a href="mailto:<%= contact.contact_email %>"><%= contact.contact_email %></a><br><% } %>
+        <% if (contact.contact_hours) { %><%= contact.contact_hours %><% } %>
+      </address>
+      <% } %>
+      <p class="foot-links"><% for (const m of menus.footer) { %><a href="<%= m.url %>"><%= m.label %></a><% } %></p>
+    </div>
+  </footer>
+  <script src="/js/site.js" defer></script>
+  <% for (const s of scripts) { %><script src="<%= s %>" defer></script><% } %>
+</body>
+</html>

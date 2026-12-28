@@ -1,0 +1,22 @@
+<div class="wrap page">
+  <header class="page-head row">
+    <div><h1>Les leçons</h1><p><%= !settings.sequential_lessons ? 'Commencez par celle que vous voulez.' : isStaff(user) ? 'Chez les élèves, une leçon s’ouvre quand la précédente est envoyée.' : 'On les suit dans l’ordre. Terminez une leçon et la suivante s’ouvre.' %></p></div>
+    <label class="field search">Rechercher une leçon<input type="search" id="filter" placeholder="Sabbat, baptême, création…"></label>
+  </header>
+  <ul class="cards" id="cards">
+    <% for (const l of lessons) { %>
+    <li style="--accent:<%= l.accent %>" data-text="<%= `${l.number} ${l.title} ${l.key_verse_ref}` %>">
+      <a class="card<%= l.blocker ? ' closed' : '' %>" href="/lecons/<%= l.slug %>">
+        <img src="<%= thumb(l) %>" alt="" width="1134" height="990" loading="lazy">
+        <span class="card-body">
+          <span class="card-num">Leçon <%= l.number %><% if (l.status) { %> <em class="tag <%= l.status %>"><%= STATUS[l.status] %></em><% } %><% if (l.blocker) { %> <em class="tag closed"><%- include('partials/lock') %>Verrouillée</em><% } %></span>
+          <strong><%= l.title %></strong>
+          <span class="card-text"><%= l.first_question || '' %></span>
+          <span class="card-foot"><% if (l.closed) { %>Fermée pour le moment<% } else if (l.blocker) { %>S’ouvre après la leçon <%= l.previous %><% } else { %><%= l.question_count %> question<%= l.question_count > 1 ? 's' : '' %><%- include('partials/mark', { work: l }) %><% } %></span>
+        </span>
+      </a>
+    </li>
+    <% } %>
+  </ul>
+  <p id="none" class="empty" <% if (lessons.length) { %>hidden<% } %>><%= lessons.length ? 'Aucune leçon ne correspond à cette recherche.' : 'Aucune leçon n’est publiée pour le moment.' %></p>
+</div>

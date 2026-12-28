@@ -1,0 +1,49 @@
+<% const first = lessons[0]; %>
+<section class="hero">
+  <div class="hero-text">
+    <h1><%= content.title %></h1>
+    <div class="lead"><%- parts[0].html %></div>
+    <p class="actions">
+      <% if (user) { %><a class="btn" href="/mon-parcours">Continuer mon étude</a>
+      <% } else if (settings.registrations_open) { %><a class="btn" href="/inscription">Créer mon compte</a><% } %>
+      <a class="btn ghost" href="/lecons">Voir les leçons</a>
+    </p>
+  </div>
+  <% if (first) { %>
+  <figure class="hero-img">
+    <img src="<%= img(first) %>" alt="" width="1134" height="990" fetchpriority="high">
+    <% if (first.key_verse) { %><figcaption><q><%= first.key_verse %></q><cite><%= first.key_verse_ref %></cite></figcaption><% } %>
+  </figure>
+  <% } %>
+</section>
+
+<% if (first) { %>
+<section class="wrap series" aria-labelledby="serie">
+  <div class="series-list">
+    <h2 id="serie">Les <%= lessons.length %> leçons, dans l’ordre</h2>
+    <ol>
+      <% for (const l of lessons) { %>
+      <li><a href="/lecons/<%= l.slug %>" style="--accent:<%= l.accent %>" data-image="<%= thumb(l) %>"><span><%= l.number %></span><%= l.title %><% if (l.blocker) { %><%- include('partials/lock') %><em class="sr">(verrouillée)</em><% } %></a></li>
+      <% } %>
+    </ol>
+  </div>
+  <div class="series-img" aria-hidden="true"><img id="preview" src="<%= thumb(first) %>" loading="lazy" alt="" width="1134" height="990"></div>
+</section>
+<% } %>
+
+<% if (parts[1]) { %>
+<section class="steps">
+  <div class="wrap told">
+    <h2><%= parts[1].heading %></h2>
+    <div><%- parts[1].html %></div>
+  </div>
+</section>
+<% } %>
+
+<% if (!user && parts[2]) { %>
+<section class="wrap join">
+  <h2><%= parts[2].heading %></h2>
+  <%- parts[2].html %>
+  <% if (settings.registrations_open) { %><p class="actions"><a class="btn" href="/inscription">M’inscrire et commencer</a></p><% } %>
+</section>
+<% } %>

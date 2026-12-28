@@ -1,0 +1,15 @@
+<p><a href="/admin/webhooks">Retour aux webhooks</a></p>
+<h1><%= hook.name %></h1>
+<dl class="info panel"><dt>Adresse</dt><dd><%= hook.url %></dd><dt>Événements</dt><dd><%= hook.events.split(',').map((e) => EVENTS[e] ?? e).join(', ') %></dd><dt>Secret</dt><dd>•••••••• (masqué depuis sa création)</dd><dt>État</dt><dd><%= hook.active ? 'Actif' : 'Arrêté' %></dd></dl>
+<div class="actions">
+  <% if (hook.active) { %><%- include('../partials/post', { action: `/admin/webhooks/${hook.id}/essai`, label: 'Envoyer un essai', cls: 'btn ghost' }) %><% } %>
+  <%- include('../partials/post', { action: `/admin/webhooks/${hook.id}/activation`, label: hook.active ? 'Arrêter' : 'Remettre en marche', cls: 'btn ghost' }) %>
+  <a class="btn ghost" href="/admin/webhooks/<%= hook.id %>/renouveler">Renouveler le secret</a><a class="btn danger" href="/admin/webhooks/<%= hook.id %>/supprimer">Supprimer</a>
+</div>
+<h2 class="spaced">Envois</h2>
+<% if (!deliveries.length) { %><p class="empty">Aucun envoi pour le moment.</p><% } else { %>
+<div class="table"><table>
+  <thead><tr><th>Date</th><th>Événement</th><th>État</th><th>Essais</th><th>Résultat</th></tr></thead>
+  <tbody><% for (const d of deliveries) { %><tr><td class="head-cell"><%= dateTime(d.created_at) %></td><td data-label="Événement"><%= EVENTS[d.event] ?? 'Essai' %></td><td data-label="État"><em class="tag <%= d.status === 'envoye' ? 'corrigee' : d.status === 'echec' ? 'en_cours' : 'envoyee' %>"><%= { attente: 'En attente', envoye: 'Envoyé', echec: 'Échec' }[d.status] %></em></td><td data-label="Essais"><%= d.attempts %></td><td data-label="Résultat" class="any"><%= d.result || '—' %></td></tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: {} }) %>
+<% } %>

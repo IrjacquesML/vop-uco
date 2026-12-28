@@ -1,0 +1,61 @@
+<p><a href="/admin/lecons">Retour aux leçons</a></p>
+<h1><%= title %></h1>
+<% if (errors.length) { %><div class="notice bad" role="alert"><p>La leçon n’est pas enregistrée :</p><ul><% for (const e of errors) { %><li><%= e %></li><% } %></ul><p>Si vous aviez choisi une image ou un PDF, sélectionnez-les à nouveau.</p></div><% } %>
+<form method="post" action="/admin/lecons<%= lesson.id ? '/' + lesson.id : '' %>" enctype="multipart/form-data" class="form" id="editor">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <input type="hidden" name="questions" id="questions-data" value="<%= JSON.stringify(lesson.questions.map((q) => ({ id: q.id ?? null, text: q.text, answer: q.answer || '', choices: q.choices.map((c) => ({ id: c.id ?? null, text: c.text, correct: Boolean(c.correct) })), passages: q.passages.map((p) => ({ ref: p.ref, text: p.text })) }))) %>">
+  <fieldset class="panel"><legend>Présentation</legend>
+    <div class="grid">
+      <div class="field"><label for="number">Numéro</label><input id="number" name="number" type="number" min="1" max="999" required value="<%= lesson.number || '' %>" <% if (lesson.id && !can(user, 'lessons.publish')) { %>readonly<% } %>></div>
+      <div class="field"><label for="title">Titre</label><input id="title" name="title" required maxlength="160" value="<%= lesson.title %>"></div>
+      <div class="field wide"><label for="key_verse">Verset à retenir <small>(facultatif)</small></label><textarea id="key_verse" name="key_verse" rows="3" maxlength="5000"><%= lesson.key_verse %></textarea></div>
+      <div class="field"><label for="key_verse_ref">Référence du verset</label><input id="key_verse_ref" name="key_verse_ref" maxlength="120" value="<%= lesson.key_verse_ref %>" placeholder="Psaumes 19 : 2"></div>
+      <div class="field"><span class="label" id="couleur">Couleur de la leçon</span><div class="swatches" role="radiogroup" aria-labelledby="couleur"><% for (const [hex, name] of Object.entries(ACCENTS)) { %><label style="--accent:<%= hex %>"><input type="radio" name="accent" value="<%= hex %>" <%= lesson.accent === hex ? 'checked' : '' %>><span><%= name %></span></label><% } %></div></div>
+    </div>
+    <% if (can(user, 'lessons.publish')) { %><div class="field"><label for="access">Accès des élèves</label><select id="access" name="access"><% for (const [k, label] of Object.entries(ACCESS)) { %><option value="<%= k %>" <%= lesson.access === k ? 'selected' : '' %>><%= label %></option><% } %></select><p class="hint">« À son tour » : la leçon s’ouvre quand la précédente est envoyée.</p></div><% } %>
+  </fieldset>
+  <fieldset class="panel"><legend>Fichiers</legend>
+    <div class="grid">
+      <div class="field"><label for="image">Image de couverture</label>
+        <img id="image-preview" class="cover" src="<%= img(lesson) %>" alt="" <% if (!lesson.image) { %>hidden<% } %>>
+        <input id="image" name="image" type="file" accept="image/jpeg,image/png,image/webp"><p class="hint">JPEG, PNG ou WebP, <%= settings.upload_max_mb %> Mo au maximum.</p>
+        <% if (library.length) { %><label for="library_image">Ou une image de la médiathèque</label><select id="library_image" name="library_image"><option value="">Aucun changement</option><% for (const m of library) { %><option value="<%= m.file %>"><%= m.name %></option><% } %></select><% } %>
+        <% if (lesson.image) { %><label class="check"><input type="checkbox" name="remove_image" value="1"><span>Retirer l’image actuelle</span></label><% } %></div>
+      <div class="field"><label for="pdf">Dépliant PDF</label>
+        <% if (lesson.pdf) { %><p><a href="/lecons/<%= lesson.slug %>/pdf">Télécharger le dépliant actuel</a></p><% } %>
+        <input id="pdf" name="pdf" type="file" accept="application/pdf"><p class="hint"><%= settings.upload_max_mb %> Mo au maximum.</p>
+        <% if (lesson.pdf) { %><label class="check"><input type="checkbox" name="remove_pdf" value="1"><span>Retirer le dépliant actuel</span></label><% } %></div>
+    </div>
+  </fieldset>
+  <h2>Questions et versets</h2>
+  <% if (lesson.id) { %><p class="muted">Modifier l’énoncé d’une question conserve les réponses des élèves. La supprimer la retire du site, mais leurs réponses restent en base. Si vous changez la bonne réponse, les résultats déjà obtenus sont recalculés.</p><% } %>
+  <div id="questions"></div>
+  <noscript><p class="notice bad">Activez JavaScript pour modifier les questions.</p></noscript>
+  <p><button type="button" class="btn ghost" id="add-question">Ajouter une question</button></p>
+  <div class="savebar">
+    <% if (can(user, 'lessons.publish')) { %><label class="check"><input type="checkbox" name="published" value="1" <%= lesson.published ? 'checked' : '' %>><span>Publier sur le site</span></label><% } else { %><p><%= lesson.published ? 'Leçon publiée' : 'Leçon masquée' %></p><% } %>
+    <a class="btn ghost" href="/admin/lecons">Annuler</a><button class="btn">Enregistrer la leçon</button>
+  </div>
+</form>
+<template id="t-question"><section class="panel q-edit">
+  <div class="row"><h3></h3><span class="acts"><button type="button" class="link" data-do="up">Monter</button><button type="button" class="link" data-do="down">Descendre</button><button type="button" class="link red" data-do="remove">Supprimer</button></span></div>
+  <div class="field"><label>Énoncé<input data-f="text" maxlength="500" required></label></div>
+  <fieldset class="c-list"><legend>Propositions</legend>
+    <p class="hint">Cochez la bonne réponse. Il faut au moins deux propositions, et une seule est juste. La leçon est notée sur 10, quel que soit le nombre de questions.</p>
+    <div class="choices-edit"></div>
+    <button type="button" class="link" data-do="add-choice">Ajouter une proposition</button>
+  </fieldset>
+  <div class="field"><label>Explication <small>(facultatif, l’élève la lit après l’envoi)</small><textarea data-f="answer" rows="3" maxlength="5000"></textarea></label></div>
+  <div class="passages"></div>
+  <button type="button" class="link" data-do="add-passage">Ajouter un verset</button>
+</section></template>
+<template id="t-choice"><div class="c-edit">
+  <label class="c-right"><input type="radio" data-f="correct"><span>Juste</span></label>
+  <textarea data-f="ctext" rows="1" maxlength="300" aria-label="Texte de la proposition"></textarea>
+  <button type="button" class="link red" data-do="remove-choice">Retirer</button>
+</div></template>
+<template id="t-passage"><div class="p-edit">
+  <div class="field"><label>Référence<input data-f="ref" maxlength="120" placeholder="Jean 3 : 16"></label></div>
+  <div class="field"><label>Texte du verset<textarea data-f="ptext" rows="3" maxlength="15000"></textarea></label></div>
+  <button type="button" class="link red" data-do="remove-passage">Retirer ce verset</button>
+</div></template>

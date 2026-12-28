@@ -1,0 +1,12 @@
+<p><a href="/admin/lecons">Retour aux leçons</a></p>
+<h1>Corbeille des leçons</h1>
+<% if (!lessons.length) { %><p class="empty">La corbeille est vide.</p><% } else { %>
+<p class="muted">Le travail des élèves est conservé. Une leçon restaurée revient masquée, en dernière position.</p>
+<div class="table"><table>
+  <thead><tr><th>Leçon</th><th>Travaux d’élèves</th><th>Supprimée le</th><th>Actions</th></tr></thead>
+  <tbody><% for (const l of lessons) { %><tr>
+    <td class="head-cell"><b><%= l.title %></b></td><td data-label="Travaux"><%= l.works %></td><td data-label="Supprimée"><%= dateTime(l.deleted_at) %></td>
+    <td class="acts"><%- include('../partials/post', { action: `/admin/lecons/${l.id}/restaurer`, label: 'Restaurer', name: `Restaurer ${l.title}` }) %><% if (user.role === 'super') { %><a class="red" href="/admin/lecons/<%= l.id %>/effacer" aria-label="Effacer <%= l.title %>">Effacer</a><% } %></td>
+  </tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: {} }) %>
+<% } %>

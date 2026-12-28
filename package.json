@@ -1,0 +1,27 @@
+{
+  "name": "depliantweb",
+  "version": "1.0.0",
+  "description": "La Voix de l'Espérance : cours biblique en ligne (20 leçons)",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20.12"
+  },
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js",
+    "setup": "node scripts/setup.js",
+    "create-admin": "node scripts/create-admin.js",
+    "test": "node --test \"tests/*.test.js\""
+  },
+  "dependencies": {
+    "ejs": "^7.0.2",
+    "express": "^5.3.0",
+    "express-rate-limit": "^8.7.6",
+    "helmet": "^9.0.0",
+    "multer": "^2.5.0",
+    "mysql2": "^3.27.0",
+    "pdfkit": "^0.21.0",
+    "sharp": "^0.35.6"
+  }
+}

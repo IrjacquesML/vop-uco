@@ -1,0 +1,1 @@
+<% const s = !person.active ? 'Banni' : person.suspended_until > new Date() ? 'Suspendu' : null; %><em class="tag <%= s ? 'en_cours' : 'corrigee' %>"><%= s ?? { user: 'Actif', admin: 'Administrateur', super: 'Super administrateur' }[person.role] %></em>

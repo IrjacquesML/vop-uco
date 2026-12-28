@@ -1,0 +1,18 @@
+<h1>Médiathèque</h1>
+<form method="post" action="/admin/medias" enctype="multipart/form-data" class="panel filters">
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <div class="field"><label for="image">Ajouter une image ou un PDF</label><input id="image" type="file" name="image" accept="image/jpeg,image/png,image/webp,application/pdf" required><p class="hint"><%= settings.upload_max_mb %> Mo au maximum. Espace utilisé : <%= Math.ceil(used / 1048576) %> Mo sur <%= settings.storage_quota_mb %>.</p></div>
+  <button class="btn">Envoyer</button>
+</form>
+<% if (!files.length) { %><p class="empty">Aucun fichier.</p><% } else { %>
+<ul class="media">
+  <% for (const f of files) { %><li>
+    <% if (f.kind === 'image') { %><a href="/media/images/<%= f.file %>"><img src="/media/vignettes/<%= f.file %>" alt="<%= f.name %>" width="320" height="240" loading="lazy"></a><% } else { %><a class="pdf" href="/admin/medias/<%= f.id %>/pdf" aria-label="Télécharger <%= f.name %>">PDF</a><% } %>
+    <b><%= f.name %></b>
+    <span class="muted"><%= f.lessons || f.pages ? 'Utilisé' : 'Non utilisé' %>, <%= Math.max(1, Math.round(f.size / 1024)) %> Ko</span>
+    <% if (f.kind === 'image') { %><input readonly value="![](/media/images/<%= f.file %>)" aria-label="Texte à coller dans une page pour afficher <%= f.name %>"><% } %>
+    <% if (!f.lessons && !f.pages) { %><a class="red" href="/admin/medias/<%= f.id %>/supprimer">Supprimer</a><% } %>
+  </li><% } %>
+</ul>
+<%- include('../partials/pager', { paged, query: {} }) %>
+<% } %>

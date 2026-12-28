@@ -1,0 +1,16 @@
+<div class="row"><h1>Pages</h1><a class="btn" href="/admin/pages/nouvelle">Ajouter une page</a></div>
+<nav class="tabs" aria-label="Pages"><a href="/admin/pages" <% if (!trash) { %>aria-current="page"<% } %>>Pages</a><a href="/admin/pages?corbeille=1" <% if (trash) { %>aria-current="page"<% } %>>Corbeille</a></nav>
+<% if (!pages.length) { %><p class="empty"><%= trash ? 'La corbeille est vide.' : 'Aucune page.' %></p><% } else { const publish = can(user, 'pages.publish'); %>
+<div class="table"><table>
+  <thead><tr><th>Page</th><th>Adresse</th><th>État</th><th>Dernière version</th><th>Actions</th></tr></thead>
+  <tbody><% for (const p of pages) { %><tr>
+    <td class="head-cell"><% if (trash) { %><b><%= p.title %></b><% } else { %><a href="/admin/pages/<%= p.id %>"><%= p.title %></a><% } %></td>
+    <td data-label="Adresse"><%= p.slug === 'accueil' ? '/' : `/${p.slug}` %></td>
+    <td data-label="État"><em class="tag <%= p.live_version_id ? 'corrigee' : 'en_cours' %>"><%= trash ? 'Corbeille' : !p.live_version_id ? 'Brouillon' : p.live_version_id === p.last_id ? 'En ligne' : 'En ligne, modifications en attente' %></em></td>
+    <td data-label="Enregistrée"><%= dateTime(p.saved_at) %></td>
+    <td class="acts"><% if (trash) { if (publish) { %><%- include('../partials/post', { action: `/admin/pages/${p.id}/restaurer`, label: 'Restaurer', name: `Restaurer ${p.title}` }) %><% } if (user.role === 'super') { %><a class="red" href="/admin/pages/<%= p.id %>/effacer" aria-label="Effacer <%= p.title %>">Effacer</a><% } } else { %>
+      <a href="/admin/pages/<%= p.id %>/versions" aria-label="Versions de <%= p.title %>">Versions</a><% if (p.live_version_id) { %><a href="<%= p.slug === 'accueil' ? '/' : `/${p.slug}` %>" aria-label="Voir <%= p.title %>">Voir</a><% } %>
+      <% if (publish && !p.fixed) { if (p.live_version_id) { %><%- include('../partials/post', { action: `/admin/pages/${p.id}/retirer`, label: 'Retirer du site', name: `Retirer ${p.title} du site` }) %><% } %><a class="red" href="/admin/pages/<%= p.id %>/supprimer" aria-label="Supprimer <%= p.title %>">Supprimer</a><% } } %></td>
+  </tr><% } %></tbody></table></div>
+<%- include('../partials/pager', { paged, query: trash ? { corbeille: 1 } : {} }) %>
+<% } %>

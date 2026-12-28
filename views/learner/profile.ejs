@@ -1,0 +1,31 @@
+<div class="wrap page form-page">
+  <header class="page-head"><h1>Mon profil</h1><p>Compte : <%= user.email %></p></header>
+  <% if (Object.keys(errors).length) { %><p class="notice bad" role="alert">Il reste des erreurs. Regardez les champs en rouge.</p><% } %>
+  <form method="post" action="/profil" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <%- include('../partials/profile-fields', { withEmail: false }) %>
+    <p class="actions"><button class="btn">Enregistrer mes informations</button></p>
+  </form>
+  <form method="post" action="/profil/mot-de-passe" class="form">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <fieldset><legend>Changer mon mot de passe</legend>
+      <div class="grid">
+        <%- include('../partials/field', { name: 'current', label: 'Mot de passe actuel', type: 'password', autocomplete: 'current-password', errors: passwordErrors, wide: true }) %>
+        <%- include('../partials/field', { name: 'password', label: 'Nouveau mot de passe', type: 'password', autocomplete: 'new-password', hint: `${settings.password_min} caractères au moins.`, errors: passwordErrors }) %>
+        <%- include('../partials/field', { name: 'password_confirm', label: 'Confirmer le nouveau mot de passe', type: 'password', autocomplete: 'new-password', errors: passwordErrors }) %>
+      </div>
+    </fieldset>
+    <p class="actions"><button class="btn">Changer le mot de passe</button></p>
+  </form>
+  <% if (!isStaff(user) && settings.self_delete) { %>
+  <form method="post" action="/profil/supprimer" class="form danger-zone">
+    <input type="hidden" name="_csrf" value="<%= csrf %>">
+    <fieldset><legend>Supprimer mon compte</legend>
+      <p>Vos informations et toutes vos réponses seront effacées pour toujours.</p>
+      <div class="field <%= deleteError ? 'bad' : '' %>"><label for="f-delete">Votre mot de passe, pour confirmer</label><input id="f-delete" type="password" name="password" required autocomplete="current-password">
+      <% if (deleteError) { %><p class="err"><%= deleteError %></p><% } %></div>
+    </fieldset>
+    <p class="actions"><button class="btn danger">Supprimer mon compte</button></p>
+  </form>
+  <% } %>
+</div>

@@ -1,0 +1,8 @@
+<p><a href="/admin/utilisateurs/<%= person.id %>">Retour au compte</a></p>
+<h1><%= title %></h1>
+<% if (Object.keys(errors).length) { %><p class="notice bad" role="alert">Il reste des erreurs. Regardez les champs en rouge.</p><% } %>
+<form method="post" class="form" <% if (person.role !== 'user') { %>novalidate<% } %>>
+  <input type="hidden" name="_csrf" value="<%= csrf %>">
+  <%- include('../partials/profile-fields', { withEmail: true }) %>
+  <p class="actions"><button class="btn">Enregistrer</button><a class="btn ghost" href="/admin/utilisateurs/<%= person.id %>">Annuler</a></p>
+</form>
