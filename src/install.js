@@ -66,15 +66,18 @@ async function registerMedia() {
   }
 }
 
-/** Complète les questions d'origine : explication jamais remplie (NULL) et propositions absentes. Le reste n'est pas modifié. */
+/**
+ * Complète les questions d'origine : explication jamais remplie (NULL) et propositions absentes. Le reste n'est pas modifié.
+ * Une question se reconnaît à son texte, unique dans lessons.json : un administrateur a pu changer le numéro de sa leçon.
+ */
 async function fillAnswers(lessons) {
   for (const l of lessons) {
     for (const q of l.questions) {
-      const row = await one(`SELECT q.id, q.answer, (SELECT COUNT(*) FROM choices c WHERE c.question_id = q.id) AS n
-        FROM questions q JOIN lessons l ON l.id = q.lesson_id WHERE l.number = ? AND q.text = ?`, [l.number, q.text]);
-      if (!row) continue;
-      if (row.answer === null) await run('UPDATE questions SET answer = ? WHERE id = ?', [q.answer, row.id]);
-      if (!row.n) await run('INSERT INTO choices (question_id, position, text, correct) VALUES ?', [q.choices.map((c, i) => [row.id, i + 1, c.text, c.correct])]);
+      const rows = await run('SELECT q.id, q.answer, (SELECT COUNT(*) FROM choices c WHERE c.question_id = q.id) AS n FROM questions q WHERE q.text = ?', [q.text]);
+      for (const row of rows) {
+        if (row.answer === null) await run('UPDATE questions SET answer = ? WHERE id = ?', [q.answer, row.id]);
+        if (!row.n) await run('INSERT INTO choices (question_id, position, text, correct) VALUES ?', [q.choices.map((c, i) => [row.id, i + 1, c.text, c.correct])]);
+      }
     }
   }
 }
@@ -82,19 +85,22 @@ async function fillAnswers(lessons) {
 /**
  * Une seule fois : remplace les propositions des deux premières versions, trop faciles, par celles de answers.json.
  * Une question dont une proposition a été modifiée, ajoutée ou retirée par un administrateur n'est pas touchée.
+ * Le repère v4 repasse sur les sites en v3, où les leçons renumérotées avaient été oubliées.
  */
 async function hardenChoices(seed, lessons) {
   const versions = await Promise.all(['choices-v1.json', 'choices-v2.json'].map(async (f) => JSON.parse(await fs.readFile(path.join(seed, f), 'utf8'))));
   await transaction(async (tx) => {
-    const [marker] = await tx.query("INSERT IGNORE INTO settings (name, value) VALUES ('installed.choices-v3', '1')");
+    const [marker] = await tx.query("INSERT IGNORE INTO settings (name, value) VALUES ('installed.choices-v4', '1')");
     if (!marker.affectedRows) return;
     for (const l of lessons) {
       for (const [index, q] of l.questions.entries()) {
-        const [present] = await tx.query(`SELECT c.id, c.text, c.correct FROM choices c JOIN questions q ON q.id = c.question_id JOIN lessons l ON l.id = q.lesson_id
-          WHERE l.number = ? AND q.text = ? ORDER BY c.position`, [l.number, q.text]);
-        const matches = (texts) => present.length === texts.length && present.every((c, i) => c.text === texts[i] && Boolean(c.correct) === Boolean(q.choices[i].correct));
-        if (!versions.some((v) => matches(v[l.number][index]))) continue;
-        for (const [i, c] of present.entries()) await tx.query('UPDATE choices SET text = ? WHERE id = ?', [q.choices[i].text, c.id]);
+        const [questions] = await tx.query('SELECT id FROM questions WHERE text = ?', [q.text]);
+        for (const { id } of questions) {
+          const [present] = await tx.query('SELECT id, text, correct FROM choices WHERE question_id = ? ORDER BY position', [id]);
+          const matches = (texts) => present.length === texts.length && present.every((c, i) => c.text === texts[i] && Boolean(c.correct) === Boolean(q.choices[i].correct));
+          if (!versions.some((v) => matches(v[l.number][index]))) continue;
+          for (const [i, c] of present.entries()) await tx.query('UPDATE choices SET text = ? WHERE id = ?', [q.choices[i].text, c.id]);
+        }
       }
     }
   });

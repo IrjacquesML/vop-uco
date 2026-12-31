@@ -178,12 +178,22 @@ test('mise à niveau : les propositions trop faciles sont remplacées une seule 
   const rewind = async () => { for (const [i, id] of ids.entries()) for (const [p, text] of old[i].entries()) await run('UPDATE choices SET text = ? WHERE question_id = ? AND position = ?', [text, id, p + 1]); };
 
   await rewind();
-  await run("DELETE FROM settings WHERE name = 'installed.choices-v3'");
+  await run("DELETE FROM settings WHERE name = 'installed.choices-v4'");
   await run("UPDATE choices SET text = 'Texte du pasteur' WHERE question_id = ? AND position = 1", [ids[2]]);
   const b = await learner('mise-a-niveau@example.test');
   await b.get('/lecons/le-vrai-dieu');
   await b.post('/lecons/le-vrai-dieu/reponses', { ...await picks('le-vrai-dieu', [1]), read: '1', action: 'submit' });
+  // Un administrateur a inversé les deux premières leçons : leurs questions sont mises à niveau quand même, et l'ordre reste le sien.
+  const swap = async () => {
+    const [first, second] = await run('SELECT id, number FROM lessons WHERE number IN (1, 2) ORDER BY number');
+    await run('UPDATE lessons SET number = NULL WHERE id = ?', [first.id]);
+    await run('UPDATE lessons SET number = 1 WHERE id = ?', [second.id]);
+    await run('UPDATE lessons SET number = 2 WHERE id = ?', [first.id]);
+  };
+  await swap();
   await install();
+  assert.equal((await one("SELECT number FROM lessons WHERE slug = 'le-vrai-dieu'")).number, 2);
+  await swap();
 
   assert.deepEqual(await texts(ids[0]), fresh[0]);
   assert.deepEqual(await texts(ids[3]), fresh[3]);
