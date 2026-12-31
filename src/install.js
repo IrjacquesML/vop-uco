@@ -80,22 +80,21 @@ async function fillAnswers(lessons) {
 }
 
 /**
- * Une seule fois : remplace les mauvaises propositions d'origine, trop faciles à écarter, par celles de answers.json.
+ * Une seule fois : remplace les propositions des deux premières versions, trop faciles, par celles de answers.json.
  * Une question dont une proposition a été modifiée, ajoutée ou retirée par un administrateur n'est pas touchée.
  */
 async function hardenChoices(seed, lessons) {
-  const old = JSON.parse(await fs.readFile(path.join(seed, 'choices-v1.json'), 'utf8'));
+  const versions = await Promise.all(['choices-v1.json', 'choices-v2.json'].map(async (f) => JSON.parse(await fs.readFile(path.join(seed, f), 'utf8'))));
   await transaction(async (tx) => {
-    const [marker] = await tx.query("INSERT IGNORE INTO settings (name, value) VALUES ('installed.choices-v2', '1')");
+    const [marker] = await tx.query("INSERT IGNORE INTO settings (name, value) VALUES ('installed.choices-v3', '1')");
     if (!marker.affectedRows) return;
     for (const l of lessons) {
       for (const [index, q] of l.questions.entries()) {
         const [present] = await tx.query(`SELECT c.id, c.text, c.correct FROM choices c JOIN questions q ON q.id = c.question_id JOIN lessons l ON l.id = q.lesson_id
           WHERE l.number = ? AND q.text = ? ORDER BY c.position`, [l.number, q.text]);
-        const before = old[l.number][index];
-        const untouched = present.length === before.length && present.every((c, i) => c.text === before[i] && Boolean(c.correct) === Boolean(q.choices[i].correct));
-        if (!untouched) continue;
-        for (const [i, c] of present.entries()) if (!c.correct) await tx.query('UPDATE choices SET text = ? WHERE id = ?', [q.choices[i].text, c.id]);
+        const matches = (texts) => present.length === texts.length && present.every((c, i) => c.text === texts[i] && Boolean(c.correct) === Boolean(q.choices[i].correct));
+        if (!versions.some((v) => matches(v[l.number][index]))) continue;
+        for (const [i, c] of present.entries()) await tx.query('UPDATE choices SET text = ? WHERE id = ?', [q.choices[i].text, c.id]);
       }
     }
   });
