@@ -7,7 +7,7 @@
   <% if (description) { %><meta name="description" content="<%= description %>"><% } %>
   <% if (noindex || preview || area === 'admin') { %><meta name="robots" content="noindex"><% } %>
   <meta name="theme-color" content="#14305c">
-  <link rel="icon" href="/img/logo.png">
+  <link rel="icon" href="<%= asset('/img/logo.png') %>">
   <link rel="preload" href="/fonts/noto-serif-700.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="/fonts/noto-sans-400.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="<%= asset('/css/site.css') %>">
@@ -31,8 +31,8 @@
   <header class="top">
     <div class="wrap top-in">
       <a class="brand" href="/">
-        <img src="/img/logo.png" alt="" width="58" height="53">
-        <span><b>Église adventiste du 7<sup>ème</sup> jour</b><small>Union du Congo Ouest</small></span>
+        <img src="<%= asset('/img/logo.png') %>" alt="" width="58" height="41">
+        <span><b>La Voix de l’Espérance</b><small>Union du Congo Ouest</small></span>
       </a>
       <%# Lien vers #nav : le menu s’ouvre aussi sans JavaScript (CSS :target). site.js en fait un vrai bouton. %>
       <a class="menu" href="#nav"><i aria-hidden="true"></i><span>Menu</span></a>

@@ -41,7 +41,7 @@ const ACTIONS = {
 
 /** report : résultat de collect() ; author : { name, level } ; contact : coordonnées de l'église. */
 export function renderReport(report, { author, contact }) {
-  const church = contact.church_name || 'Église adventiste du 7ème jour';
+  const church = contact.church_name || 'La Voix de l’Espérance';
   const doc = new PDFDocument({
     size: 'A4', margin: 0, bufferPages: true, autoFirstPage: false, lang: 'fr-FR', displayTitle: true,
     info: { Title: `Rapport d’activité, ${periodText(report.period).toLowerCase()}`, Author: author.name, Subject: SERIES, Creator: church, Producer: 'La Voix de l’Espérance' },
@@ -185,7 +185,7 @@ export function renderReport(report, { author, contact }) {
   doc.rect(M, 62, 74, 70).fill(C.white);
   doc.image(logo, M + 9, 70, { fit: [56, 54], align: 'center', valign: 'center' });
   write(church, M + 90, 78, { font: 'bold', size: 12.5, color: C.white, width: INNER - 90, gap: 1, lines: 2 });
-  write('La Voix de l’Espérance, cours biblique', M + 90, 110, { size: 9.5, color: C.white, width: INNER - 90, gap: 0, lines: 1 });
+  write(contact.church_name ? 'La Voix de l’Espérance, cours biblique' : 'Cours biblique', M + 90, 110, { size: 9.5, color: C.white, width: INNER - 90, gap: 0, lines: 1 });
   write('Rapport d’activité', M, 224, { font: 'title', size: 38, color: C.white, gap: 0 });
   doc.rect(M, 286, 58, 4).fill(C.gold);
   write(periodText(period), M, 308, { font: 'serif', size: 15, color: C.white });

@@ -168,6 +168,34 @@ test('le questionnaire est noté tout seul et la bonne réponse reste cachée av
   assert.equal((await one('SELECT COUNT(*) AS n FROM choices')).n, 640);
 });
 
+test('mise à niveau : les propositions trop faciles sont remplacées une seule fois, sans réécrire le passé', async () => {
+  const seed = async (name) => JSON.parse(await fs.promises.readFile(new URL(`../data/seed/${name}`, import.meta.url), 'utf8'));
+  const old = (await seed('choices-v1.json'))[1];
+  const fresh = (await seed('answers.json'))[1].map((q) => q.choices.map((c) => c.text));
+  const ids = (await run('SELECT q.id FROM questions q JOIN lessons l ON l.id = q.lesson_id WHERE l.number = 1 ORDER BY q.position')).map((q) => q.id);
+  const texts = async (id) => (await run('SELECT text FROM choices WHERE question_id = ? ORDER BY position', [id])).map((c) => c.text);
+  const rewind = async () => { for (const [i, id] of ids.entries()) for (const [p, text] of old[i].entries()) await run('UPDATE choices SET text = ? WHERE question_id = ? AND position = ?', [text, id, p + 1]); };
+
+  await rewind();
+  await run("DELETE FROM settings WHERE name = 'installed.choices-v2'");
+  await run("UPDATE choices SET text = 'Texte du pasteur' WHERE question_id = ? AND position = 1", [ids[2]]);
+  const b = await learner('mise-a-niveau@example.test');
+  await b.get('/lecons/le-vrai-dieu');
+  await b.post('/lecons/le-vrai-dieu/reponses', { ...await picks('le-vrai-dieu', [1]), read: '1', action: 'submit' });
+  await install();
+
+  assert.deepEqual(await texts(ids[0]), fresh[0]);
+  assert.deepEqual(await texts(ids[2]), ['Texte du pasteur', ...old[2].slice(1)], 'une question modifiée par un administrateur reste telle quelle');
+  const { body } = await b.get('/lecons/le-vrai-dieu');
+  assert.ok(body.includes(`<li class="wrong"><span>${old[0][0]}</span>`), 'l’élève revoit le texte qu’il avait choisi');
+  assert.match(body, /<b>8,6<\/b> sur 10/);
+
+  await rewind();
+  await install();
+  assert.deepEqual(await texts(ids[0]), old[0], 'la mise à niveau ne revient pas');
+  for (const [i, id] of ids.entries()) for (const [p, text] of fresh[i].entries()) await run('UPDATE choices SET text = ? WHERE question_id = ? AND position = ?', [text, id, p + 1]);
+});
+
 test('un administrateur crée, modifie, masque et supprime une leçon', async () => {
   const admin = await administrator();
   const b = await learner('crud@example.test');

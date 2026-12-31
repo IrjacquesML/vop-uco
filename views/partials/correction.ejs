@@ -1,8 +1,9 @@
-<%# Correction d'une question : q, written (réponse enregistrée), picked (id choisi), mine (l'élève regarde son propre travail) %>
+<%# Correction d'une question : q, written (réponse enregistrée), picked (id choisi), mine (l'élève regarde son propre travail).
+   Le choix de l'élève garde le texte qu'il a lu, même si la proposition a été réécrite depuis. %>
 <% if (!q.choices.some((c) => c.id === picked)) { %><p class="old-answer"><% if (written) { %><b>Réponse écrite :</b> <%= written %><% } else { %>Pas de réponse.<% } %></p><% } %>
 <ul class="choices done">
   <% for (const c of q.choices) { const chosen = c.id === picked; %>
-  <li class="<%= c.correct ? 'good' : chosen ? 'wrong' : '' %>"><span><%= c.text %></span><% if (c.correct) { %><em>Bonne réponse</em><% } if (chosen) { %><em><%= mine ? 'Votre choix' : 'Choix de l’élève' %></em><% } %></li>
+  <li class="<%= c.correct ? 'good' : chosen ? 'wrong' : '' %>"><span><%= chosen && written ? written : c.text %></span><% if (c.correct) { %><em>Bonne réponse</em><% } if (chosen) { %><em><%= mine ? 'Votre choix' : 'Choix de l’élève' %></em><% } %></li>
   <% } %>
 </ul>
 <% if (q.answer) { %><p class="explain pre"><%= q.answer %></p><% } %>
